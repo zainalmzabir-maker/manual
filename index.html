@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual Pengurusan SMK Kamarul Ariffin (2027)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .nav-active { background: #1e3a8a; color: #ffffff; }
+    .nav-active i { color: #facc15; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+<!-- TOP NAVBAR -->
+<header class="bg-blue-950 text-white shadow-md sticky top-0 z-40">
+  <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-blue-900">
+        <i class="fa-solid fa-bars text-lg"></i>
+      </button>
+      <div class="w-10 h-10 rounded-full bg-amber-400 text-blue-950 flex items-center justify-center font-black shadow">
+        <i class="fa-solid fa-school"></i>
+      </div>
+      <div>
+        <h1 class="font-bold text-sm sm:text-base leading-tight">Manual Pengurusan SMK Kamarul Ariffin</h1>
+        <p class="text-[11px] text-amber-300">Sesi Akademik 2027 • Kod: JEA7039 • Labis, Johor</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <span id="syncBadge" class="hidden sm:inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full bg-blue-900 text-blue-200">
+        <i class="fa-solid fa-database text-[10px]"></i> Mod Tempatan
+      </span>
+      <button id="adminBtn" onclick="openLoginModal()" class="bg-amber-400 hover:bg-amber-300 text-blue-950 font-semibold text-xs sm:text-sm px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+        <i class="fa-solid fa-lock"></i> <span>Log Masuk Admin</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="flex flex-1 max-w-7xl w-full mx-auto relative">
+  <!-- SIDEBAR -->
+  <aside id="sidebar" class="fixed lg:sticky top-16 left-0 h-[calc(100vh-4rem)] w-64 bg-white border-r border-slate-200 p-3 overflow-y-auto z-30 -translate-x-full lg:translate-x-0 transition-transform duration-200">
+    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-3 mb-2">Menu Utama</p>
+    <nav class="space-y-1 text-sm" id="navMenu">
+      <button onclick="switchTab('utama')" data-tab="utama" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 text-left font-medium"><i class="fa-solid fa-house w-4"></i> Utama & Carian Tugas</button>
+      <button onclick="switchTab('umum')" data-tab="umum" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 text-left font-medium"><i class="fa-solid fa-circle-info w-4"></i> Profil & Dasar Umum</button>
+      <button onclick="switchTab('staf')" data-tab="staf" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 text-left font-medium"><i class="fa-solid fa-users w-4"></i> Senarai Guru & AKP</button>
+      <button onclick="switchTab('pentadbiran')" data-tab="pentadbiran" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 text-left font-medium"><i class="fa-solid fa-sitemap w-4"></i> Pentadbiran & Aset</button>
+      <button onclick="switchTab('kurikulum')" data-tab="kurikulum" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 text-left font-medium"><i class="fa-solid fa-book-open w-4"></i> Kurikulum & Akademik</button>
+      <button onclick="switchTab('hem')" data-tab="hem" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 text-left font-medium"><i class="fa-solid fa-user-shield w-4"></i> Hal Ehwal Murid (HEM)</button>
+      <button onclick="switchTab('kokurikulum')" data-tab="kokurikulum" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 text-left font-medium"><i class="fa-solid fa-trophy w-4"></i> Kokurikulum & Sukan</button>
+      <button onclick="switchTab('takwim')" data-tab="takwim" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 text-left font-medium"><i class="fa-solid fa-calendar-days w-4"></i> Takwim Induk 2027</button>
+      <button onclick="switchTab('admin')" data-tab="admin" id="adminNavBtn" class="hidden nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-amber-50 text-amber-800 text-left font-semibold"><i class="fa-solid fa-sliders w-4"></i> Panel Admin & Sheets</button>
+    </nav>
+    <div class="mt-6 p-3 rounded-xl bg-blue-50 border border-blue-100 text-xs text-blue-900">
+      <p class="font-bold">Moto Sekolah</p>
+      <p class="italic mt-0.5">"Kesungguhan Kunci Kecemerlangan"</p>
+      <p class="mt-2 text-[11px] text-blue-700">Tel: 07-9255793<br>Emel: jea7039@moe.edu.my</p>
+    </div>
+  </aside>
+
+  <!-- OVERLAY MOBILE -->
+  <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/40 z-20 hidden lg:hidden"></div>
+
+  <!-- MAIN CONTENT -->
+  <main id="mainContent" class="flex-1 p-4 sm:p-6 overflow-x-hidden"></main>
+</div>
+
+<!-- MODAL LOGIN ADMIN -->
+<div id="loginModal" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+  <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="font-bold text-lg text-blue-950"><i class="fa-solid fa-shield-halved text-amber-500 mr-2"></i>Log Masuk Admin</h2>
+      <button onclick="closeModal('loginModal')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form onsubmit="handleLogin(event)" class="space-y-3">
+      <div>
+        <label class="text-xs font-semibold text-slate-600">Nama Pengguna</label>
+        <input id="loginUser" type="text" required class="w-full mt-1 px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-blue-900 outline-none" placeholder="admin" />
+      </div>
+      <div>
+        <label class="text-xs font-semibold text-slate-600">Kata Laluan</label>
+        <input id="loginPass" type="password" required class="w-full mt-1 px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-blue-900 outline-none" placeholder="••••••••" />
+      </div>
+      <p id="loginErr" class="text-xs text-red-600 hidden"></p>
+      <button type="submit" class="w-full bg-blue-950 hover:bg-blue-900 text-white font-semibold py-2.5 rounded-lg text-sm">Log Masuk</button>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL EDIT/TAMBAH DATA -->
+<div id="crudModal" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+  <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl max-h-[90vh] overflow-y-auto">
+    <div class="flex justify-between items-center mb-4">
+      <h2 id="crudTitle" class="font-bold text-lg text-blue-950">Kemaskini Data</h2>
+      <button onclick="closeModal('crudModal')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form id="crudForm" onsubmit="saveCrudItem(event)" class="space-y-3"></form>
+  </div>
+</div>
+
+<!-- MODAL PROFIL TUGAS GURU -->
+<div id="teacherModal" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+  <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-xl max-h-[85vh] overflow-y-auto">
+    <div class="flex justify-between items-start mb-4 border-b pb-3">
+      <div>
+        <h2 id="tmName" class="font-bold text-lg text-blue-950"></h2>
+        <p id="tmMeta" class="text-xs text-slate-500"></p>
+      </div>
+      <button onclick="closeModal('teacherModal')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+    </div>
+    <div id="tmBody" class="space-y-4 text-sm"></div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// KONFIGURASI GOOGLE APPS SCRIPT (Tampal URL Web App anda di sini)
+// =========================================================================
+const DEFAULT_GAS_URL = ""; // Contoh: "https://script.google.com/macros/s/AKfycb.../exec"
+let GAS_URL = localStorage.getItem('semekar_gas_url') || DEFAULT_GAS_URL;
+
+let isAdmin = false;
+let adminCreds = { username: '', password: '' };
+let activeTab = 'utama';
+let activeSubTab = {};
+
+// =========================================================================
+// DATA LENGKAP DRAF4.PDF (SMK KAMARUL ARIFFIN 2027)
+// =========================================================================
+const DEFAULT_DATA = {
+  Umum_Profil: [
+    { id:'p1', kunci:'Nama Sekolah', nilai:'Sekolah Menengah Kebangsaan Kamarul Ariffin' },
+    { id:'p2', kunci:'Kod Sekolah', nilai:'JEA7039' },
+    { id:'p3', kunci:'Alamat', nilai:'Jalan Tenang, 85300 Labis, Segamat, Johor' },
+    { id:'p4', kunci:'No. Telefon / Faks', nilai:'07-9255793 / 07-9251464' },
+    { id:'p5', kunci:'E-mel', nilai:'jea7039@moe.edu.my' },
+    { id:'p6', kunci:'Gred & Sesi', nilai:'Gred B • Sesi Pagi (Menengah Rendah & Atas)' },
+    { id:'p7', kunci:'Moto', nilai:'Kesungguhan Kunci Kecemerlangan' },
+    { id:'p8', kunci:'Etos & Kebitaraan', nilai:'Sekolah Lestari, Keunggulan Peribadi • Kebitaraan: Kriket' },
+    { id:'p9', kunci:'Visi', nilai:'Pendidikan Bermutu Insan Terdidik Negara Sejahtera' },
+    { id:'p10', kunci:'Misi', nilai:'Melestarikan Sistem Pendidikan Yang Berkualiti Untuk Membangunkan Potensi Individu Bagi Memenuhi Aspirasi Negara' }
+  ],
+  TelefonPenting: [
+    { id:'t1', perkara:'Jabatan Pendidikan Negeri Johor', tel:'07-2361633 (Faks: 07-2385789)', catatan:'jpn.johor@moe.gov.my' },
+    { id:'t2', perkara:'Pejabat Pendidikan Daerah Segamat', tel:'07-9311132 (Faks: 07-9314476)', catatan:'ppdseg@joh.moe.gov.my' },
+    { id:'t3', perkara:'SMK Kamarul Ariffin', tel:'07-9255793 (Faks: 07-9251464)', catatan:'jea7039@moe.edu.my' },
+    { id:'t4', perkara:'Naib Yang Dipertua PIBG', tel:'012-7654782', catatan:'Pn. Nor Atika binti Abd Rasid' },
+    { id:'t5', perkara:'Syarikat Pengawal Keselamatan', tel:'07-2770145', catatan:'Warisan Teguh Security Sdn. Bhd.' },
+    { id:'t6', perkara:'Syarikat Pembersihan Sekolah', tel:'019-7557373', catatan:'Kontrak Pembersihan' },
+    { id:'t7', perkara:'Balai Polis Segamat (IPD)', tel:'07-9312222', catatan:'Ibu Pejabat Daerah Segamat' },
+    { id:'t8', perkara:'Balai Polis Labis', tel:'07-9251222', catatan:'Kecemasan' },
+    { id:'t9', perkara:'Pegawai Perhubungan Sekolah (PPS)', tel:'019-3727691', catatan:'Insp. Rohana' },
+    { id:'t10', perkara:'Klinik Labis', tel:'07-9251500', catatan:'Kesihatan' },
+    { id:'t11', perkara:'Hospital Daerah Segamat', tel:'07-9433333', catatan:'Kecemasan' },
+    { id:'t12', perkara:'Balai Bomba dan Penyelamat Labis', tel:'07-9314444', catatan:'Kecemasan' },
+    { id:'t13', perkara:'Bank Simpanan Nasional (Biasiswa)', tel:'07-9251232', catatan:'Urusan Biasiswa' }
+  ],
+  Staf: [
+    { id:'s1', nama:'En. Abd Hadi bin Adman', gred:'DG13', fail:'90008', jawatan:'Pengetua', lantikan:'6/1/1997' },
+    { id:'s2', nama:'Hj. Masnon bin Amat', gred:'DG12', fail:'39217', jawatan:'GPK Pentadbiran', lantikan:'11/8/1997' },
+    { id:'s3', nama:'Pn. Oskasmazila binti Osman', gred:'DG13', fail:'36493', jawatan:'GPK Hal Ehwal Murid', lantikan:'1/9/1994' },
+    { id:'s4', nama:'En. Zainal bin Mohd Zabir', gred:'DG12', fail:'A30143', jawatan:'GPK Kokurikulum', lantikan:'25/6/2007' },
+    { id:'s5', nama:'En. Mohd Nizam bin Subani', gred:'DG12', fail:'A-32339', jawatan:'GKMP Teknik & Vokasional', lantikan:'1/11/2007' },
+    { id:'s6', nama:'Pn. Rohana binti Jasmin', gred:'DG13', fail:'84249', jawatan:'GKMP Bahasa', lantikan:'1/1/1995' },
+    { id:'s7', nama:'En. Mohamaad Fadzeli bin Azam', gred:'DG12', fail:'A-20153', jawatan:'GKMP Kemanusiaan', lantikan:'01/09/2004' },
+    { id:'s8', nama:'En. Mohd Riduwan bin Mohd Yasan', gred:'DG12', fail:'48884', jawatan:'GKMP Sains & Matematik', lantikan:'16/9/2003' },
+    { id:'s9', nama:'Pn. Norul Hafidzah binti Hassan', gred:'DG10', fail:'A-58081', jawatan:'Guru Kaunseling', lantikan:'13/10/2014' },
+    { id:'s10', nama:'Hjh. Norhayati binti Md. Zain', gred:'DG12', fail:'46295', jawatan:'Guru Penolong', lantikan:'15/1/2002' },
+    { id:'s11', nama:'Hjh. Zaimah binti Samad', gred:'DG12', fail:'46300', jawatan:'Guru Media', lantikan:'16/1/2002' },
+    { id:'s12', nama:'Pn. Tanty binti Ramli', gred:'DG12', fail:'A-23760', jawatan:'Guru Penolong', lantikan:'1/3/2002' },
+    { id:'s13', nama:'Pn. Aishah binti A Hamid', gred:'DG12', fail:'A-32293', jawatan:'Guru Penolong', lantikan:'21/4/2008' },
+    { id:'s14', nama:'Pn. Norihan binti Yusof', gred:'DG12', fail:'A-45937', jawatan:'Guru Penolong', lantikan:'19/1/2007' },
+    { id:'s15', nama:'Pn. Tan Bee Kean', gred:'DG10', fail:'A-38592', jawatan:'Guru Penolong', lantikan:'1/2/2010' },
+    { id:'s16', nama:'Cik Norfaizah binti Ismail', gred:'DG10', fail:'A-63853', jawatan:'Guru Penolong', lantikan:'15/8/2016' },
+    { id:'s17', nama:'Pn. Jessica Chan Lai Peng', gred:'DG12', fail:'A-28661', jawatan:'Guru Penolong', lantikan:'21/2/2007' },
+    { id:'s18', nama:'Cik Lavanya a/p Vejayan', gred:'DG9', fail:'A-67858', jawatan:'Guru Penolong', lantikan:'18/2/2019' },
+    { id:'s19', nama:'Pn. Siti Nur Hakimah binti Mohd Noor', gred:'DG9', fail:'A-70437', jawatan:'Guru Penolong', lantikan:'11/1/2021' },
+    { id:'s20', nama:'Pn. Norhamizah binti Shafie', gred:'DG10', fail:'46155', jawatan:'Guru Penolong', lantikan:'15/8/2016' },
+    { id:'s21', nama:'Pn. Nurul Hamizah binti Md Said', gred:'DG9', fail:'A-73506', jawatan:'Guru Penolong', lantikan:'1/3/2022' },
+    { id:'s22', nama:'Pn. Tamilvani a/p Krishnan', gred:'DG9', fail:'A-74831', jawatan:'Guru Penolong', lantikan:'4/4/2022' },
+    { id:'s23', nama:'En. Muhammad Syadza bin Yusof', gred:'DG9', fail:'A-77921', jawatan:'Guru Penolong', lantikan:'28/12/2023' },
+    { id:'s24', nama:'En. Muhammad Amirul Aiman bin Zakaria', gred:'DG9', fail:'A-77922', jawatan:'Guru Penolong', lantikan:'28/12/2023' },
+    { id:'s25', nama:'Cik Nur Aina Najwa binti Mohd Nor', gred:'DG9', fail:'A-79129', jawatan:'Guru Penolong', lantikan:'7/3/2024' },
+    { id:'s26', nama:'Pn. Nur Fatin Nazirah binti Rashidi', gred:'DG9', fail:'A-81935', jawatan:'Guru Penolong', lantikan:'13/2/2025' },
+    { id:'s27', nama:'Cik Siti Haniza binti Imran', gred:'DG9', fail:'A-81939', jawatan:'Guru Penolong', lantikan:'13/2/2025' },
+    { id:'s28', nama:'Pn. Zarina Meriam binti Othman', gred:'N3', fail:'C/3-2651', jawatan:'Pembantu Tadbir', lantikan:'1/8/1997' },
+    { id:'s29', nama:'Pn. Alawiyah binti Adnan', gred:'C2', fail:'C/8-1592', jawatan:'Pembantu Makmal', lantikan:'14/7/2003' },
+    { id:'s30', nama:'Pn. Fadzilah binti Bingan', gred:'C2', fail:'C/8-1593', jawatan:'Pembantu Makmal', lantikan:'14/7/2003' },
+    { id:'s31', nama:'Pn. Suzana binti Sulaiman', gred:'H1', fail:'D/9-2040', jawatan:'Pembantu Khidmat Am', lantikan:'26/12/1991' },
+    { id:'s32', nama:'En. Edi Noor Fadli bin Mohd Zen', gred:'C1', fail:'C/8-2257', jawatan:'Pembantu Makmal', lantikan:'10/8/2011' }
+  ],
+  Jawatankuasa: [
+    // PENTADBIRAN
+    { id:'jk1', bidang:'Pentadbiran', kod:'2.0.1', nama:'Majlis Pentadbiran Sekolah (G8)', pengerusi:'Abd Hadi bin Adman', setiausaha:'Mohd Nizam bin Subani', ajk:'Masnon bin Amat, Oskasmazila binti Osman, Zainal bin Mohd Zabir, Rohana binti Jasmin, Mohd Riduwan bin Mohd Yasan, Mohamaad Fadzeli bin Azam', kpi:'Pengurusan kepimpinan berimpak tinggi' },
+    { id:'jk2', bidang:'Pentadbiran', kod:'2.0.2', nama:'Majlis Pengurusan Organisasi Sekolah', pengerusi:'Abd Hadi bin Adman', setiausaha:'Rohana binti Jasmin', ajk:'Semua GPK, Semua GKMP, Norul Hafidzah binti Hassan, Zaimah binti Samad, Zarina Meriam binti Othman', kpi:'Pengurusan organisasi sistematik' },
+    { id:'jk3', bidang:'Pentadbiran', kod:'2.1.1', nama:'JK Pembangunan Sumber Manusia', pengerusi:'Abd Hadi bin Adman', setiausaha:'Masnon bin Amat (Penyelaras)', ajk:'Semua GPK, Semua GKMP, Zarina Meriam binti Othman', kpi:'100% pegawai mengemaskini data HRMIS' },
+    { id:'jk4', bidang:'Pentadbiran', kod:'2.1.2', nama:'JK Penilaian Bersepadu (PBPPP)', pengerusi:'Abd Hadi bin Adman', setiausaha:'Masnon bin Amat', ajk:'Semua GPK, Semua GKMP, Zarina Meriam binti Othman (Urusetia)', kpi:'Setiap PYD mencapai markah melebihi 90%' },
+    { id:'jk5', bidang:'Pentadbiran', kod:'2.1.3', nama:'JK Staf Sokongan & Pekerja Swasta', pengerusi:'Masnon bin Amat (Penyelaras)', setiausaha:'Zarina Meriam binti Othman', ajk:'Semua Staf Sokongan & Pekerja Swasta', kpi:'100% keterlibatan AKP dalam program sekolah' },
+    { id:'jk6', bidang:'Pentadbiran', kod:'2.1.4', nama:'JK Perancangan Strategik', pengerusi:'Masnon bin Amat (Penyelaras)', setiausaha:'Zaimah binti Samad', ajk:'Semua GKMP, Semua Ketua Panitia, Norul Hafidzah binti Hassan, S/U Koku, S/U Sukan, Ketua Guru Disiplin', kpi:'100% perancangan strategik ikut panduan KBAT & KPI (IAB)' },
+    { id:'jk7', bidang:'Pentadbiran', kod:'2.1.5', nama:'JK SKPM Kualiti@Sekolah', pengerusi:'Abd Hadi bin Adman', setiausaha:'Norfaizah binti Ismail', ajk:'Semua GKMP, Nur Aina Najwa binti Mohd Nor, Muhammad Amirul Aiman bin Zakaria, Tan Bee Kean, Siti Nur Hakimah binti Mohd Noor, Jessica Chan Lai Peng, Nurul Hamizah binti Md Said', kpi:'Proses kerja betul, evidens lengkap & akauntabiliti tinggi' },
+    { id:'jk8', bidang:'Pentadbiran', kod:'2.1.6', nama:'JK Latihan Dalam Perkhidmatan (LDP)', pengerusi:'Abd Hadi bin Adman', setiausaha:'Mohd Riduwan bin Mohd Yasan', ajk:'Norhayati binti Md. Zain (Pen. S/U), Norul Hafidzah binti Hassan, Zarina Meriam binti Othman', kpi:'Minima 5 hari kursus & 42 mata kredit seorang guru' },
+    { id:'jk9', bidang:'Pentadbiran', kod:'2.1.7', nama:'JK Pembimbing Guru Baru (PGB)', pengerusi:'Masnon bin Amat (Penyelaras)', setiausaha:'Rohana binti Jasmin', ajk:'Norul Hafidzah binti Hassan, Mohd Nizam bin Subani, Mohamaad Fadzeli bin Azam, Ketua Panitia berkenaan', kpi:'Bimbingan berterusan kepada guru baharu' },
+    { id:'jk10', bidang:'Pentadbiran', kod:'2.1.8', nama:'JK Kajian Tindakan & Inovasi', pengerusi:'Abd Hadi bin Adman', setiausaha:'Norhayati binti Md. Zain', ajk:'Muhammad Syadza bin Yusof, Tamilvani a/p Krishnan, Semua Ketua Panitia', kpi:'100% guru menjalankan & mendokumentasi kajian tindakan' },
+    { id:'jk11', bidang:'Pentadbiran', kod:'2.1.9', nama:'JK Pengurusan Mesyuarat/Taklimat', pengerusi:'Abd Hadi bin Adman', setiausaha:'Nurul Hamizah binti Md Said & Tamilvani a/p Krishnan (Mesy. Guru)', ajk:'Norhayati binti Md. Zain (HEM), Jessica Chan Lai Peng (Koku)', kpi:'Penyampaian maklumat jelas kepada semua kakitangan' },
+    { id:'jk12', bidang:'Pentadbiran', kod:'2.1.10', nama:'JK Dialog Prestasi', pengerusi:'Abd Hadi bin Adman', setiausaha:'Rohana binti Jasmin', ajk:'Semua GPK, Semua GKMP, Semua Ketua Panitia, Norul Hafidzah binti Hassan', kpi:'Maklumat headcount difahami semua guru dan pelajar' },
+    { id:'jk13', bidang:'Pentadbiran', kod:'2.2.1', nama:'JK Pengurusan Aset', pengerusi:'Abd Hadi bin Adman', setiausaha:'Zarina Meriam binti Othman', ajk:'Masnon bin Amat (Peg. Aset), Oskasmazila binti Osman, Zainal bin Mohd Zabir, Semua GKMP, Norul Hafidzah binti Hassan, Zaimah binti Samad, Semua Ketua Panitia', kpi:'100% aset berdaftar dan pelupusan dilaksanakan' },
+    { id:'jk14', bidang:'Pentadbiran', kod:'2.2.2', nama:'JK Pengurusan Stok & Inventori', pengerusi:'Abd Hadi bin Adman', setiausaha:'Fadzilah binti Bingan', ajk:'Semua GPK, Semua GKMP, Norul Hafidzah binti Hassan, Semua Ketua Panitia', kpi:'Harta modal, stok dan inventori tersusun' },
+    { id:'jk15', bidang:'Pentadbiran', kod:'2.3.1', nama:'JK Pengurusan Kewangan', pengerusi:'Masnon bin Amat (Penyelaras)', setiausaha:'Zarina Meriam binti Othman', ajk:'Semua GKMP, Semua Ketua Panitia, Zaimah binti Samad, Aishah binti A Hamid, Norul Hafidzah binti Hassan', kpi:'Mengelakkan audit berteguran' },
+    { id:'jk16', bidang:'Pentadbiran', kod:'2.3.2', nama:'JK Sebut Harga & Tender', pengerusi:'Masnon bin Amat (Penyelaras)', setiausaha:'Zarina Meriam binti Othman', ajk:'Semua GPK, Semua GKMP, Semua Ketua Panitia', kpi:'Pembelian ikut pekeliling perbendaharaan' },
+    { id:'jk17', bidang:'Pentadbiran', kod:'2.4.1', nama:'JK Pengurusan Sumber Pendidikan', pengerusi:'Masnon bin Amat', setiausaha:'Zaimah binti Samad', ajk:'Semua GKMP, Aishah binti A Hamid, Siti Nur Hakimah binti Mohd Noor, Suzana binti Sulaiman', kpi:'Semua bilik sumber dan bilik khas digunakan sempurna' },
+    { id:'jk18', bidang:'Pentadbiran', kod:'2.4.2', nama:'JK Program NILAM', pengerusi:'Masnon bin Amat', setiausaha:'Zaimah binti Samad', ajk:'Tamilvani a/p Krishnan, Norhamizah binti Shafie', kpi:'Peningkatan pembacaan NILAM murid' },
+    { id:'jk19', bidang:'Pentadbiran', kod:'2.4.3', nama:'JK Dokumentasi Peristiwa & Album', pengerusi:'Masnon bin Amat', setiausaha:'Zaimah binti Samad', ajk:'Mohd Riduwan bin Mohd Yasan (FB/TikTok), Norfaizah binti Ismail (FB/TikTok), Norihan binti Yusof (Galeri)', kpi:'Dokumentasi lengkap setiap program sekolah' },
+    { id:'jk20', bidang:'Pentadbiran', kod:'2.4.4', nama:'JK Video Korporat', pengerusi:'Abd Hadi bin Adman', setiausaha:'Zainal bin Mohd Zabir', ajk:'Muhammad Amirul Aiman bin Zakaria, Muhammad Syadza bin Yusof, Norfaizah binti Ismail', kpi:'Penghasilan video korporat sekolah berkualiti' },
+    { id:'jk21', bidang:'Pentadbiran', kod:'2.4.5', nama:'JK Siaraya & Pengacara Sekolah', pengerusi:'Abd Hadi bin Adman', setiausaha:'Muhammad Amirul Aiman bin Zakaria (Siaraya)', ajk:'Edi Noor Fadli bin Mohd Zen (Siaraya), Muhammad Syadza bin Yusof (Siaraya), Norul Hafidzah binti Hassan, Norhamizah binti Shafie, Norihan binti Yusof, Lavanya a/p Vejayan, Alawiyah binti Adnan (Pengacara)', kpi:'Majlis rasmi berjalan lancar' },
+    { id:'jk22', bidang:'Pentadbiran', kod:'2.5.1', nama:'JK Pembangunan & Prasarana (Iklim)', pengerusi:'Abd Hadi bin Adman', setiausaha:'Muhammad Syadza bin Yusof (Penyelaras: Mohamaad Fadzeli bin Azam)', ajk:'Zaimah binti Samad (Blok A), Mohd Nizam bin Subani (Blok B/F), Mohd Riduwan bin Mohd Yasan (Blok C), Muhammad Syadza bin Yusof (Blok D), Siti Haniza binti Imran & Siti Nur Hakimah binti Mohd Noor (Blok E/Surau), Norhayati binti Md. Zain & Nur Aina Najwa binti Mohd Nor (Kantin), Rohana binti Jasmin (Dewan Hebat), Nur Fatin Nazirah binti Rashidi (Dewan Perdana)', kpi:'Penyelenggaraan prasarana & fasiliti selamat' },
+    { id:'jk23', bidang:'Pentadbiran', kod:'2.6.1', nama:'JK Program RIMUP (Perpaduan)', pengerusi:'Abd Hadi bin Adman', setiausaha:'Siti Nur Hakimah binti Mohd Noor', ajk:'Tan Bee Kean, Tamilvani a/p Krishnan', kpi:'Perpaduan antara kaum melalui program sekolah' },
+    { id:'jk24', bidang:'Pentadbiran', kod:'2.7.1', nama:'JK Perhubungan Pelanggan / PIBK', pengerusi:'Abd Hadi bin Adman', setiausaha:'Norhamizah binti Shafie', ajk:'Norul Hafidzah binti Hassan, Norihan binti Yusof, Tamilvani a/p Krishnan, Aishah binti A Hamid', kpi:'Jalinan sekurang-kurangnya 3 agensi luar' },
+    { id:'jk25', bidang:'Pentadbiran', kod:'2.7.2', nama:'JK Permuafakatan Strategik', pengerusi:'Abd Hadi bin Adman', setiausaha:'Norul Hafidzah binti Hassan', ajk:'Semua GPK, Semua GKMP, Zarina Meriam binti Othman', kpi:'90% lepasan SPM menyambung pengajian/kemahiran' },
+    { id:'jk26', bidang:'Pentadbiran', kod:'2.7.3', nama:'JK PIBG (Kalangan Guru)', pengerusi:'Abd Hadi bin Adman', setiausaha:'Nurul Hamizah binti Md Said', ajk:'Nur Aina Najwa binti Mohd Nor (Naib S/U), Norihan binti Yusof (Bendahari), Muhammad Syadza bin Yusof (Naib Bendahari), Tan Bee Kean, Tanty binti Ramli, Mohd Nizam bin Subani, Mohd Riduwan bin Mohd Yasan, Alawiyah binti Adnan', kpi:'Minima 2 mesyuarat jawatankuasa setahun' },
+    { id:'jk27', bidang:'Pentadbiran', kod:'2.8.1', nama:'JK KBAT Organisasi', pengerusi:'Abd Hadi bin Adman', setiausaha:'Zaimah binti Samad (Penyelaras: Rohana binti Jasmin)', ajk:'Semua GKMP, Norul Hafidzah binti Hassan, Norfaizah binti Ismail, Norhayati binti Md. Zain, Aishah binti A Hamid, Norihan binti Yusof, Siti Haniza binti Imran', kpi:'Pembudayaan KBAT dalam PAK21' },
+    { id:'jk28', bidang:'Pentadbiran', kod:'2.9.1', nama:'JK Rancangan Pendidikan Malaysia (RPM 2026-2035)', pengerusi:'Abd Hadi bin Adman', setiausaha:'Tamilvani a/p Krishnan (Penyelaras: Mohd Riduwan bin Mohd Yasan)', ajk:'Zarina Meriam binti Othman (Bendahari), Rohana binti Jasmin, Norihan binti Yusof, Tanty binti Ramli, Mohd Nizam bin Subani, Mohamaad Fadzeli bin Azam, Semua KP & Guru', kpi:'Pelaksanaan 7 Teras Strategik RPM 2026-2035' },
+    { id:'jk29', bidang:'Pentadbiran', kod:'2.9.2', nama:'JK E-Kelestarian', pengerusi:'Abd Hadi bin Adman', setiausaha:'Muhammad Syadza bin Yusof (Penyelaras: Mohd Riduwan bin Mohd Yasan)', ajk:'Oskasmazila binti Osman, Zainal bin Mohd Zabir, Norfaizah binti Ismail, Jessica Chan Lai Peng, Lavanya a/p Vejayan, Tan Bee Kean, Aishah binti A Hamid, Zaimah binti Samad, Pn. Noratikah (YDP PIBG)', kpi:'Amalan terbaik E-Kelestarian sekolah' },
+    { id:'jk30', bidang:'Pentadbiran', kod:'2.9.3', nama:'JK Pendekatan Bertema', pengerusi:'Abd Hadi bin Adman', setiausaha:'Tanty binti Ramli (Penyelaras: Mohd Nizam bin Subani)', ajk:'Lavanya a/p Vejayan, Norfaizah binti Ismail, Tamilvani a/p Krishnan', kpi:'Aplikasi Pendekatan Bertema dalam PdP' },
+    { id:'jk31', bidang:'Pentadbiran', kod:'2.9.4', nama:'JK Pendigitalan Pendidikan', pengerusi:'Abd Hadi bin Adman', setiausaha:'Norfaizah binti Ismail (Penyelaras: Masnon bin Amat)', ajk:'Semua GKMP, Semua Ketua Panitia', kpi:'Pemerkasaan teknologi & DELIMa dalam PdP' },
+    { id:'jk32', bidang:'Pentadbiran', kod:'2.9.5', nama:'JK Pengurusan idMe', pengerusi:'Abd Hadi bin Adman', setiausaha:'Lavanya a/p Vejayan (Penyelaras: Masnon bin Amat)', ajk:'Semua GKMP', kpi:'Pengisian maklumat atas talian idMe lancar' },
+    { id:'jk33', bidang:'Pentadbiran', kod:'2.9.6', nama:'JK Pemantauan Pengoperasian Sekolah', pengerusi:'Abd Hadi bin Adman', setiausaha:'Mohamaad Fadzeli bin Azam (Penyelaras: Masnon bin Amat)', ajk:'Rohana binti Jasmin, Mohd Riduwan bin Mohd Yasan, Mohd Nizam bin Subani', kpi:'Pengoperasian sekolah ikut standard KPM' },
+    { id:'jk34', bidang:'Pentadbiran', kod:'2.9.7', nama:'JK Media Sosial', pengerusi:'Abd Hadi bin Adman', setiausaha:'Norul Hafidzah binti Hassan (Penyelaras: Mohd Nizam bin Subani)', ajk:'Mohd Riduwan bin Mohd Yasan (FB), Tanty binti Ramli (TikTok), Nur Fatin Nazirah binti Rashidi (Instagram)', kpi:'Hebahan rasmi sekolah aktif & tepat' },
+    { id:'jk35', bidang:'Pentadbiran', kod:'2.9.8', nama:'JK Stesen Alam Sekitar', pengerusi:'Abd Hadi bin Adman', setiausaha:'Nur Fatin Nazirah binti Rashidi (Penyelaras: Muhammad Syadza bin Yusof)', ajk:'Semua AJK KEBIRUS', kpi:'Kelestarian taman dan pertanian pintar sekolah' },
+    { id:'jk36', bidang:'Pentadbiran', kod:'2.9.9', nama:'JK Jaringan & Jalinan', pengerusi:'Abd Hadi bin Adman', setiausaha:'Rohana binti Jasmin', ajk:'Norul Hafidzah binti Hassan, Tanty binti Ramli, Muhammad Syadza bin Yusof, Jessica Chan Lai Peng, Lavanya a/p Vejayan, Alawiyah binti Adnan, YDP PIBG', kpi:'Kolaborasi strategik luar sekolah' },
+
+    // KURIKULUM
+    { id:'jk37', bidang:'Kurikulum', kod:'3.1', nama:'JK Induk Pengurusan Kurikulum', pengerusi:'Abd Hadi bin Adman', setiausaha:'Rohana binti Jasmin', ajk:'Masnon bin Amat, Oskasmazila binti Osman, Zainal bin Mohd Zabir, Aishah binti A Hamid (Pen. S/U), Nur Aina Najwa binti Mohd Nor (S/U SPM), Semua GKMP, Zaimah binti Samad, Norfaizah binti Ismail, Norul Hafidzah binti Hassan, Semua Ketua Panitia', kpi:'Pengurusan kurikulum cemerlang & GPS SPM < 4.30' },
+    { id:'jk38', bidang:'Kurikulum', kod:'3.1.1.1', nama:'JK Program Kecemerlangan Akademik', pengerusi:'Abd Hadi bin Adman', setiausaha:'Rohana binti Jasmin', ajk:'Aishah binti A Hamid (Pen. S/U), Semua GKMP, Norul Hafidzah binti Hassan, Semua Ketua Panitia', kpi:'6 program pembangunan akademik SPM 2027' },
+    { id:'jk39', bidang:'Kurikulum', kod:'3.1.1.2', nama:'JK PAK21', pengerusi:'Abd Hadi bin Adman', setiausaha:'Rohana binti Jasmin (Penyelaras: Mohd Nizam bin Subani)', ajk:'Aishah binti A Hamid, Nur Aina Najwa binti Mohd Nor, Mohd Riduwan bin Mohd Yasan, Norul Hafidzah binti Hassan, Zaimah binti Samad, Norfaizah binti Ismail, Muhammad Syadza bin Yusof, Siti Nur Hakimah binti Mohd Noor, Semua KP', kpi:'100% panitia melaksanakan Learning Walk & Peer Coaching' },
+    { id:'jk40', bidang:'Kurikulum', kod:'3.1.1.3', nama:'JK Professional Learning Community (PLC)', pengerusi:'Abd Hadi bin Adman', setiausaha:'Norhamizah binti Shafie', ajk:'Norihan binti Yusof, Tanty binti Ramli', kpi:'100% panitia melaksanakan 2 bentuk PLC' },
+    { id:'jk41', bidang:'Kurikulum', kod:'3.1.2.1', nama:'JK Pengurusan Panitia Mata Pelajaran', pengerusi:'Abd Hadi bin Adman', setiausaha:'Rohana binti Jasmin', ajk:'Semua GPK, Semua GKMP, Semua Ketua Panitia', kpi:'Sistem pengurusan fail panitia kemas kini' },
+    { id:'jk42', bidang:'Kurikulum', kod:'3.1.3.1', nama:'JK Jadual Waktu & Jadual Guru Ganti', pengerusi:'Abd Hadi bin Adman', setiausaha:'Mohd Nizam bin Subani', ajk:'Masnon bin Amat (Isnin), Mohd Nizam bin Subani (Selasa), Mohamaad Fadzeli bin Azam (Rabu), Mohd Riduwan bin Mohd Yasan (Khamis), Rohana binti Jasmin (Jumaat)', kpi:'Jadual guru ganti siap sebelum 7.30 pagi' },
+    { id:'jk43', bidang:'Kurikulum', kod:'3.1.4.1', nama:'JK Pentaksiran Berasaskan Sekolah (PBS)', pengerusi:'Abd Hadi bin Adman', setiausaha:'Tan Bee Kean (PBD)', ajk:'Aishah binti A Hamid (PAJSK), Muhammad Amirul Aiman bin Zakaria (SEGAK), Norul Hafidzah binti Hassan (Psikometrik), Semua GKMP (Penjaminan Kualiti), Guru Tingkatan & MP', kpi:'100% pentaksiran dijalankan mengikut takwim' },
+    { id:'jk44', bidang:'Kurikulum', kod:'3.1.4.2', nama:'JK Pentaksiran & Peperiksaan (Unit Peperiksaan)', pengerusi:'Abd Hadi bin Adman', setiausaha:'Lavanya a/p Vejayan', ajk:'Nur Aina Najwa binti Mohd Nor (S/U SPM), Nurul Hamizah binti Md Said (Pen. S/U SPM), Tamilvani a/p Krishnan (Pep. Dalaman MR), Norhamizah binti Shafie (Pep. Dalaman MA), Tan Bee Kean (PBD MR), Siti Nur Hakimah binti Mohd Noor (PBD MA), Siti Haniza binti Imran (Matriks T3)', kpi:'100% penilaian & peperiksaan ikut takwim' },
+    { id:'jk45', bidang:'Kurikulum', kod:'3.1.4.3', nama:'JK Pentaksiran Bilik Darjah (PBD)', pengerusi:'Abd Hadi bin Adman', setiausaha:'Tan Bee Kean', ajk:'Lavanya a/p Vejayan, Siti Nur Hakimah binti Mohd Noor, Norhamizah binti Shafie', kpi:'Murid mencapai sekurang-kurangnya TP4' },
+    { id:'jk46', bidang:'Kurikulum', kod:'4.1', nama:'JK Pencerapan, eRPH & Penyemakan Buku Latihan', pengerusi:'Abd Hadi bin Adman', setiausaha:'Mohd Nizam bin Subani (Pencerapan) & Masnon bin Amat (eRPH/Buku)', ajk:'Semua GPK, Semua GKMP', kpi:'Markah pencerapan minima 90% & semakan buku 2 kali setahun' },
+
+    // HEM
+    { id:'jk47', bidang:'HEM', kod:'3.3.1', nama:'JK Induk & Pengurusan Hal Ehwal Murid', pengerusi:'Abd Hadi bin Adman (Timb: Oskasmazila binti Osman)', setiausaha:'Norhayati binti Md. Zain', ajk:'Nur Fatin Nazirah binti Rashidi (Pen. S/U), Semua GKMP, Jessica Chan Lai Peng (Disiplin), Muhammad Amirul Aiman bin Zakaria (3K), Tanty binti Ramli (Kesihatan), Aishah binti A Hamid (Denggi), Lavanya a/p Vejayan (BAP/KWAPM), Norihan binti Yusof (RMT), Tan Bee Kean (EMBK/Insurans), Siti Haniza binti Imran (Biasiswa/PPDa), Nur Aina Najwa binti Mohd Nor (MOA), Norul Hafidzah binti Hassan (GBK/PRS), Siti Nur Hakimah binti Mohd Noor (SPBT), Tamilvani a/p Krishnan (Pengawas), Nurul Hamizah binti Md Said (KPJ/SSDM), Muhammad Syadza bin Yusof (KrMJ), Norhamizah binti Shafie (Bilik Darjah)', kpi:'Kehadiran murid > 95% & 90% amalan terpuji SSDM' },
+    { id:'jk48', bidang:'HEM', kod:'3.3.1.2', nama:'JK Guru Data Murid (APDM/MOEIS)', pengerusi:'Oskasmazila binti Osman', setiausaha:'Norfaizah binti Ismail', ajk:'Nurul Hamizah binti Md Said (SSDM), Norul Hafidzah binti Hassan (Psikometrik), Muhammad Syadza bin Yusof (Kehadiran/Ponteng), Suzana binti Sulaiman (e-Kehadiran), Siti Nur Hakimah binti Mohd Noor (Kebajikan), Semua Guru Tingkatan', kpi:'Data murid tepat dan dikemaskini setiap hari' },
+    { id:'jk49', bidang:'HEM', kod:'3.3.2.1', nama:'JK Pengawas Sekolah', pengerusi:'Oskasmazila binti Osman', setiausaha:'Tamilvani a/p Krishnan', ajk:'Muhammad Amirul Aiman bin Zakaria (Pen. S/U), Norhayati binti Md. Zain, Norhamizah binti Shafie, Jessica Chan Lai Peng, Nurul Hamizah binti Md Said', kpi:'Kepimpinan pengawas berwibawa' },
+    { id:'jk50', bidang:'HEM', kod:'3.3.2.2', nama:'JK Kerohanian & Pembangunan Insan', pengerusi:'Oskasmazila binti Osman', setiausaha:'Siti Nur Hakimah binti Mohd Noor (Islam) & Tan Bee Kean (Bukan Islam)', ajk:'Siti Haniza binti Imran, Mohd Riduwan bin Mohd Yasan, Jessica Chan Lai Peng, Tamilvani a/p Krishnan, Lavanya a/p Vejayan', kpi:'Pembentukan sahsiah & kerohanian menyeluruh' },
+    { id:'jk51', bidang:'HEM', kod:'3.3.2.3', nama:'JK Disiplin & Tatatertib / SSDM', pengerusi:'Oskasmazila binti Osman', setiausaha:'Jessica Chan Lai Peng (Ketua Guru Disiplin)', ajk:'Muhammad Syadza bin Yusof (Pen. Ketua), Mohamaad Fadzeli bin Azam, Muhammad Amirul Aiman bin Zakaria, Norihan binti Yusof, Nurul Hamizah binti Md Said, Norul Hafidzah binti Hassan, Tan Bee Kean', kpi:'Disiplin terkawal & sifar kes berat' },
+    { id:'jk52', bidang:'HEM', kod:'3.3.2.4', nama:'JK Perhimpunan Mingguan', pengerusi:'Oskasmazila binti Osman', setiausaha:'Tamilvani a/p Krishnan', ajk:'Norhayati binti Md. Zain (Pen. S/U), Muhammad Syadza bin Yusof (PA Sistem), Guru Bertugas Mingguan', kpi:'Perhimpunan mingguan teratur dan menepati masa' },
+    { id:'jk53', bidang:'HEM', kod:'3.3.2.5', nama:'Unit Pencegahan Jenayah (KPJ)', pengerusi:'Oskasmazila binti Osman', setiausaha:'Nurul Hamizah binti Md Said', ajk:'Zaimah binti Samad (Pen. S/U), Jessica Chan Lai Peng', kpi:'Kesedaran pencegahan jenayah murid' },
+    { id:'jk54', bidang:'HEM', kod:'3.3.2.6', nama:'Unit Karakter Murid Johor (KrMJ)', pengerusi:'Oskasmazila binti Osman', setiausaha:'Muhammad Syadza bin Yusof', ajk:'Norhamizah binti Shafie (Pen. S/U), Nurul Hamizah binti Md Said, Tanty binti Ramli, Norul Hafidzah binti Hassan', kpi:'Murid capai skor 4 dalam sekurang-kurangnya 2 adab KrMJ' },
+    { id:'jk55', bidang:'HEM', kod:'3.3.3.1', nama:'JK Bencana / Gerakan Payung SPM', pengerusi:'Abd Hadi bin Adman', setiausaha:'Nur Fatin Nazirah binti Rashidi (Payung SPM) & Muhammad Syadza bin Yusof (Bencana)', ajk:'Norhamizah binti Shafie, Nur Aina Najwa binti Mohd Nor, Aishah binti A Hamid, Norul Hafidzah binti Hassan, Muhammad Amirul Aiman bin Zakaria, Lavanya a/p Vejayan, Nurul Hamizah binti Md Said, Mohamaad Fadzeli bin Azam, Mohd Riduwan bin Mohd Yasan, Zaimah binti Samad, Rohana binti Jasmin, Tanty binti Ramli, Siti Haniza binti Imran, Mohd Nizam bin Subani, Jessica Chan Lai Peng, Norihan binti Yusof, Norhayati binti Md. Zain, Norfaizah binti Ismail', kpi:'Kesiapsiagaan 100% menghadapi bencana' },
+    { id:'jk56', bidang:'HEM', kod:'3.3.3.2', nama:'JK Penyelaras Tingkatan', pengerusi:'Oskasmazila binti Osman', setiausaha:'Tan Bee Kean', ajk:'Norfaizah binti Ismail (Pen. S/U), Semua Guru Tingkatan', kpi:'Pengurusan kelas & enrolmen teratur' },
+    { id:'jk57', bidang:'HEM', kod:'3.3.3.3', nama:'JK Keselamatan', pengerusi:'Oskasmazila binti Osman', setiausaha:'Muhammad Syadza bin Yusof', ajk:'Nur Fatin Nazirah binti Rashidi (Pen. S/U), Mohd Nizam bin Subani, Guru Kadet Bomba', kpi:'Sekolah selamat mengikut SOP KPM' },
+    { id:'jk58', bidang:'HEM', kod:'3.3.3.4', nama:'JK Kebersihan & Keceriaan', pengerusi:'Oskasmazila binti Osman', setiausaha:'Norhamizah binti Shafie', ajk:'Norihan binti Yusof (Pen. S/U), Lavanya a/p Vejayan, Semua Guru Tingkatan', kpi:'Persekitaran sekolah bersih & ceria (3K)' },
+    { id:'jk59', bidang:'HEM', kod:'3.3.4.1', nama:'JK Kesihatan, Kecemasan, Covid-19 & Denggi', pengerusi:'Oskasmazila binti Osman', setiausaha:'Tanty binti Ramli', ajk:'Tan Bee Kean (Pen. S/U), Aishah binti A Hamid (Denggi), Semua Guru Tingkatan', kpi:'Sekolah bebas denggi & kesihatan murid terjaga' },
+    { id:'jk60', bidang:'HEM', kod:'3.3.4.2', nama:'JK Kantin', pengerusi:'Oskasmazila binti Osman', setiausaha:'Norhayati binti Md. Zain', ajk:'Nur Aina Najwa binti Mohd Nor (Pen. S/U), Siti Nur Hakimah binti Mohd Noor, Semua Guru Tingkatan', kpi:'Kebersihan & pematuhan menu kantin Gred A' },
+    { id:'jk61', bidang:'HEM', kod:'3.3.5.1', nama:'JK Kebajikan, Biasiswa & Bantuan Pelajaran', pengerusi:'Oskasmazila binti Osman', setiausaha:'Lavanya a/p Vejayan (BAP/KWAPM)', ajk:'Siti Haniza binti Imran (Biasiswa), Tan Bee Kean (Insurans/EMBK), Muhammad Amirul Aiman bin Zakaria (Yatim/Asnaf/MAIJ), Nur Aina Najwa binti Mohd Nor (MOA), Norihan binti Yusof (RMT), Semua Guru Tingkatan', kpi:'100% murid layak menerima bantuan tepat masa' },
+    { id:'jk62', bidang:'HEM', kod:'3.3.5.2', nama:'JK Skim Pinjaman Buku Teks (SPBT)', pengerusi:'Oskasmazila binti Osman', setiausaha:'Siti Nur Hakimah binti Mohd Noor', ajk:'Tamilvani a/p Krishnan (MA), Nurul Hamizah binti Md Said (MR), Semua Guru Tingkatan', kpi:'100% murid mendapat buku teks hari pertama' },
+    { id:'jk63', bidang:'HEM', kod:'3.3.6.1', nama:'JK Bimbingan & Kaunseling', pengerusi:'Oskasmazila binti Osman', setiausaha:'Norul Hafidzah binti Hassan', ajk:'Aishah binti A Hamid (Pen. S/U), Tan Bee Kean, Siti Haniza binti Imran', kpi:'Sesi bimbingan & psikometrik mencapai 100%' },
+    { id:'jk64', bidang:'HEM', kod:'3.3.6.2', nama:'JK Pembimbing Rakan Sebaya (PRS / SLB)', pengerusi:'Oskasmazila binti Osman', setiausaha:'Norul Hafidzah binti Hassan', ajk:'Lavanya a/p Vejayan (Pen. S/U), Zaimah binti Samad, Nur Fatin Nazirah binti Rashidi, Semua Guru Tingkatan', kpi:'Pembangunan kepimpinan murid (SLB)' },
+    { id:'jk65', bidang:'HEM', kod:'3.3.6.3', nama:'Unit Pendidikan Pencegahan Dadah (PPDa)', pengerusi:'Oskasmazila binti Osman', setiausaha:'Siti Haniza binti Imran', ajk:'Norul Hafidzah binti Hassan (Pen. S/U), Norihan binti Yusof, Jessica Chan Lai Peng', kpi:'Sekolah bebas dadah & vape' },
+    { id:'jk66', bidang:'HEM', kod:'3.3.6.4', nama:'JK Program Sekolah Penyayang', pengerusi:'Oskasmazila binti Osman', setiausaha:'Norul Hafidzah binti Hassan (Mentor Mentee)', ajk:'Nur Fatin Nazirah binti Rashidi (Hari Lahir), Tanty binti Ramli, Norfaizah binti Ismail', kpi:'Amalan budaya penyayang sepanjang tahun' },
+    { id:'jk67', bidang:'HEM', kod:'3.3.6.5', nama:'JK Aduan Pelanggan', pengerusi:'Oskasmazila binti Osman', setiausaha:'Tanty binti Ramli', ajk:'Siti Nur Hakimah binti Mohd Noor (Pen. S/U), Rohana binti Jasmin, Semua Guru Tingkatan', kpi:'Aduan diselesaikan mengikut tempoh piagam' },
+
+    // KOKURIKULUM
+    { id:'jk68', bidang:'Kokurikulum', kod:'3.2.1', nama:'JK Induk & Majlis Kokurikulum Sekolah', pengerusi:'Abd Hadi bin Adman (Timb: Zainal bin Mohd Zabir)', setiausaha:'Aishah binti A Hamid (S/U Koku) & Muhammad Amirul Aiman bin Zakaria (S/U Sukan)', ajk:'Semua GKMP, Tanty binti Ramli (Penyelaras UB), Lavanya a/p Vejayan (Penyelaras KP), Tan Bee Kean (Penyelaras 1M1S)', kpi:'100% aktiviti terlaksana & GPS Koku <= 1.40' },
+    { id:'jk69', bidang:'Kokurikulum', kod:'3.2.1.2', nama:'JK Bimbingan Pelajar Sekolah (JBPS)', pengerusi:'Abd Hadi bin Adman', setiausaha:'Aishah binti A Hamid', ajk:'Zainal bin Mohd Zabir, Masnon bin Amat, Oskasmazila binti Osman, YDP & AJK PIBG, 4 Guru PIBG, Ketua & Timb. Ketua Pengawas', kpi:'Pemantapan penglibatan komuniti & murid' },
+    { id:'jk70', bidang:'Kokurikulum', kod:'3.2.1.3', nama:'JK Majlis Sukan Sekolah & Dasar 1M1S', pengerusi:'Abd Hadi bin Adman', setiausaha:'Muhammad Amirul Aiman bin Zakaria', ajk:'Semua GPK, Semua GKMP, Tan Bee Kean, Jurulatih, Ketua Rumah Sukan', kpi:'100% murid aktif 1M1S' },
+    { id:'jk71', bidang:'Kokurikulum', kod:'3.2.1.4', nama:'JK Pembangunan Sukan Sekolah', pengerusi:'Abd Hadi bin Adman', setiausaha:'Zainal bin Mohd Zabir', ajk:'Oskasmazila binti Osman (Fizikal), Masnon bin Amat (Sumber Manusia), Mohd Nizam bin Subani (Pemantauan), Rohana binti Jasmin (Profesionalisme), YDP & NYDP PIBG', kpi:'Pembangunan sukan berprestasi tinggi' },
+    { id:'jk72', bidang:'Kokurikulum', kod:'3.2.1.5', nama:'JK Majalah Sekolah', pengerusi:'Zainal bin Mohd Zabir', setiausaha:'Norhamizah binti Shafie (Penyelaras: Rohana binti Jasmin, Editor: Lavanya a/p Vejayan)', ajk:'Zaimah binti Samad, Norfaizah binti Ismail, Norihan binti Yusof, 5 Pelajar', kpi:'Penerbitan majalah sekolah tahunan' },
+    { id:'jk73', bidang:'Kokurikulum', kod:'3.2.1.6', nama:'JK Koperasi Sekolah', pengerusi:'Abd Hadi bin Adman (Timb: Zainal bin Mohd Zabir)', setiausaha:'Aishah binti A Hamid', ajk:'Norihan binti Yusof (Bendahari), Tanty binti Ramli (Jualan), Muhammad Amirul Aiman bin Zakaria (Stok), Norfaizah binti Ismail (Keanggotaan), Lavanya a/p Vejayan (Kebajikan), Nur Aina Najwa binti Mohd Nor (Juru Audit)', kpi:'Pengurusan koperasi telus & berdaya maju' },
+    { id:'jk74', bidang:'Kokurikulum', kod:'3.2.1.7', nama:'JK Persembahan Sekolah', pengerusi:'Zainal bin Mohd Zabir', setiausaha:'Mohamaad Fadzeli bin Azam (Penyelaras)', ajk:'Muhammad Syadza bin Yusof (Kompang), Tan Bee Kean (Tarian Singa/Cina)', kpi:'Pasukan persembahan sedia untuk majlis rasmi' },
+    { id:'jk75', bidang:'Kokurikulum', kod:'3.2.1.8', nama:'Pengurusan Gelanggang, Padang & Peralatan', pengerusi:'Zainal bin Mohd Zabir', setiausaha:'Muhammad Amirul Aiman bin Zakaria', ajk:'Muhammad Syadza bin Yusof', kpi:'Kemudahan sukan selamat & sedia digunakan' },
+    { id:'jk76', bidang:'Kokurikulum', kod:'3.2.5', nama:'JK Program Kecemerlangan Sukan & Koku', pengerusi:'Zainal bin Mohd Zabir', setiausaha:'Aishah binti A Hamid & Muhammad Amirul Aiman bin Zakaria', ajk:'Muhammad Syadza bin Yusof, Tanty binti Ramli, Lavanya a/p Vejayan, Tan Bee Kean', kpi:'Sekurang-kurangnya tempat ke-3 pertandingan disertai' },
+    { id:'jk77', bidang:'Kokurikulum', kod:'3.2.7', nama:'JK Pentaksiran Kokurikulum (PAJSK)', pengerusi:'Abd Hadi bin Adman', setiausaha:'Aishah binti A Hamid', ajk:'Semua GPK, Tanty binti Ramli, Lavanya a/p Vejayan, Tan Bee Kean, Semua Guru Penasihat & Guru Tingkatan', kpi:'100% pengisian PAJSK dalam talian' }
+  ],
+  BilikKhas: [
+    { id:'bk1', bilik:'Bilik Gerakan / Mesyuarat', penjaga:'Siti Haniza binti Imran, Alawiyah binti Adnan, Fadzilah binti Bingan' },
+    { id:'bk2', bilik:'Bilik Puri Pendeta', penjaga:'Pengerusi KGK / AJK KGK' },
+    { id:'bk3', bilik:'Surau', penjaga:'Siti Haniza binti Imran, Siti Nur Hakimah binti Mohd Noor, Muhammad Amirul Aiman bin Zakaria, Mohd Riduwan bin Mohd Yasan' },
+    { id:'bk4', bilik:'Makmal Sains', penjaga:'Edi Noor Fadli bin Mohd Zen (KSSM 1&2), Fadzilah binti Bingan (Kimia & KSSM 3), Alawiyah binti Adnan (Biologi & Fizik)' },
+    { id:'bk5', bilik:'Makmal Komputer', penjaga:'Norfaizah binti Ismail' },
+    { id:'bk6', bilik:'Bilik Pendidikan Seni', penjaga:'Aishah binti A Hamid' },
+    { id:'bk7', bilik:'Bilik Kesihatan / Isolasi', penjaga:'Tanty binti Ramli, Tan Bee Kean' },
+    { id:'bk8', bilik:'Bilik Matematik', penjaga:'Norhayati binti Md. Zain' },
+    { id:'bk9', bilik:'Bilik UPP / Dewan Peperiksaan', penjaga:'Lavanya a/p Vejayan, Nur Aina Najwa binti Mohd Nor' },
+    { id:'bk10', bilik:'Bilik Pend. Islam / Moral', penjaga:'Siti Haniza binti Imran, Siti Nur Hakimah binti Mohd Noor, Norfaizah binti Ismail' },
+    { id:'bk11', bilik:'Bilik Kepimpinan Pelajar', penjaga:'Norul Hafidzah binti Hassan, Tamilvani a/p Krishnan' },
+    { id:'bk12', bilik:'Bilik Galeri Kejayaan', penjaga:'Norfaizah binti Ismail, Norihan binti Yusof' },
+    { id:'bk13', bilik:'Bilik Galeri Seni', penjaga:'Aishah binti A Hamid' },
+    { id:'bk14', bilik:'Bilik PA Sistem', penjaga:'Muhammad Syadza bin Yusof' },
+    { id:'bk15', bilik:'Galeri Sejarah', penjaga:'Zaimah binti Samad' },
+    { id:'bk16', bilik:'Pusat Sumber PPDa', penjaga:'Norul Hafidzah binti Hassan, Aishah binti A Hamid' },
+    { id:'bk17', bilik:'Bilik Seminar', penjaga:'Siti Haniza binti Imran, Siti Nur Hakimah binti Mohd Noor' },
+    { id:'bk18', bilik:'Bilik & Stor Pengawas Sekolah', penjaga:'Jessica Chan Lai Peng, Muhammad Syadza bin Yusof' },
+    { id:'bk19', bilik:'Bilik Puri Pujangga', penjaga:'Rohana binti Jasmin (Ketua), Mohamaad Fadzeli bin Azam, Mohd Riduwan bin Mohd Yasan' },
+    { id:'bk20', bilik:'Bilik Bahasa Inggeris', penjaga:'Lavanya a/p Vejayan, Tamilvani a/p Krishnan' },
+    { id:'bk21', bilik:'Bilik Stor', penjaga:'Mohamaad Fadzeli bin Azam, Pembantu Makmal' },
+    { id:'bk22', bilik:'Bilik Jubah', penjaga:'Norhayati binti Md. Zain, Tanty binti Ramli' },
+    { id:'bk23', bilik:'Bilik Jamuan', penjaga:'Nurul Hamizah binti Md Said, Fadzilah binti Bingan' },
+    { id:'bk24', bilik:'Bilik Inovasi', penjaga:'Mohd Riduwan bin Mohd Yasan, Norhayati binti Md. Zain' },
+    { id:'bk25', bilik:'Bilik Sukan / Kokurikulum', penjaga:'Muhammad Amirul Aiman bin Zakaria' },
+    { id:'bk26', bilik:'Bilik Galeri Kecemerlangan', penjaga:'Norihan binti Yusof' },
+    { id:'bk27', bilik:'Bilik-Bilik RBT', penjaga:'Panitia Reka Bentuk dan Teknologi' },
+    { id:'bk28', bilik:'Bilik Media / Pusat Sumber', penjaga:'Zaimah binti Samad' }
+  ],
+  AgihanAKP: [
+    { id:'akp1', tugas:'Pemantauan Pekerja Swasta (Keselamatan & Pembersihan)', penyelaras:'Semua GPK, Mohd Riduwan bin Mohd Yasan, Mohd Nizam bin Subani, Zarina Meriam binti Othman' },
+    { id:'akp2', tugas:'Aduan Kerosakan, Penyelenggaraan Bangunan, Elektrik & Paip', penyelaras:'Muhammad Syadza bin Yusof' },
+    { id:'akp3', tugas:'Makmal KSSM 1 & 2', penyelaras:'Edi Noor Fadli bin Mohd Zen (PM)' },
+    { id:'akp4', tugas:'Makmal Fizik & Biologi', penyelaras:'Alawiyah binti Adnan (PM)' },
+    { id:'akp5', tugas:'Makmal Kimia & KSSM 3', penyelaras:'Fadzilah binti Bingan (PM)' },
+    { id:'akp6', tugas:'Perjawatan, Kewangan, Stok & Perkhidmatan Guru/Staf', penyelaras:'Zarina Meriam binti Othman (PT), Fadzilah binti Bingan (Stok)' },
+    { id:'akp7', tugas:'Khidmat Kaunter, Pertukaran Murid, Sijil Berhenti, Fail, Fotostat, Punch Card & Surat', penyelaras:'Suzana binti Sulaiman (PKA)' },
+    { id:'akp8', tugas:'Buku Rekod Lapor Diri & Keluar/Masuk Waktu Kerja Guru/Staf', penyelaras:'Masnon bin Amat' },
+    { id:'akp9', tugas:'Penyelenggaraan Taman Herba & Kolam Ikan', penyelaras:'Edi Noor Fadli bin Mohd Zen, Alawiyah binti Adnan, Fadzilah binti Bingan' },
+    { id:'akp10', tugas:'Pembersihan Bilik Khas / Landscaping / Tandas / Padang', penyelaras:'Pekerja Swasta & GKMP (Fadzeli, Riduwan, Rohana, Nizam)' }
+  ],
+  Panitia: [
+    { id:'pan1', bidang:'Bahasa (GKMP: Rohana binti Jasmin)', subjek:'Bahasa Melayu', ketua:'Norhamizah binti Shafie' },
+    { id:'pan2', bidang:'Bahasa (GKMP: Rohana binti Jasmin)', subjek:'Bahasa Inggeris', ketua:'Lavanya a/p Vejayan' },
+    { id:'pan3', bidang:'Bahasa (GKMP: Rohana binti Jasmin)', subjek:'Bahasa Cina', ketua:'Tan Bee Kean' },
+    { id:'pan4', bidang:'Sains & Matematik (GKMP: Mohd Riduwan bin Mohd Yasan)', subjek:'Sains', ketua:'Norhayati binti Md. Zain' },
+    { id:'pan5', bidang:'Sains & Matematik (GKMP: Mohd Riduwan bin Mohd Yasan)', subjek:'Matematik Menengah Atas', ketua:'Nur Fatin Nazirah binti Rashidi' },
+    { id:'pan6', bidang:'Sains & Matematik (GKMP: Mohd Riduwan bin Mohd Yasan)', subjek:'Matematik Menengah Rendah', ketua:'Mohd Nizam bin Subani' },
+    { id:'pan7', bidang:'Sains & Matematik (GKMP: Mohd Riduwan bin Mohd Yasan)', subjek:'Fizik', ketua:'Mohd Riduwan bin Mohd Yasan' },
+    { id:'pan8', bidang:'Sains & Matematik (GKMP: Mohd Riduwan bin Mohd Yasan)', subjek:'Kimia', ketua:'Nur Aina Najwa binti Mohd Nor' },
+    { id:'pan9', bidang:'Sains & Matematik (GKMP: Mohd Riduwan bin Mohd Yasan)', subjek:'Biologi', ketua:'Jessica Chan Lai Peng' },
+    { id:'pan10', bidang:'Sains & Matematik (GKMP: Mohd Riduwan bin Mohd Yasan)', subjek:'Matematik Tambahan', ketua:'Nur Fatin Nazirah binti Rashidi' },
+    { id:'pan11', bidang:'Kemanusiaan (GKMP: Mohamaad Fadzeli bin Azam)', subjek:'Sejarah', ketua:'Tamilvani a/p Krishnan' },
+    { id:'pan12', bidang:'Kemanusiaan (GKMP: Mohamaad Fadzeli bin Azam)', subjek:'Geografi', ketua:'Tanty binti Ramli' },
+    { id:'pan13', bidang:'Kemanusiaan (GKMP: Mohamaad Fadzeli bin Azam)', subjek:'Pendidikan Islam', ketua:'Siti Nur Hakimah binti Mohd Noor' },
+    { id:'pan14', bidang:'Kemanusiaan (GKMP: Mohamaad Fadzeli bin Azam)', subjek:'Pendidikan Moral', ketua:'Norfaizah binti Ismail' },
+    { id:'pan15', bidang:'Kemanusiaan (GKMP: Mohamaad Fadzeli bin Azam)', subjek:'Pendidikan Seni Visual', ketua:'Aishah binti A Hamid' },
+    { id:'pan16', bidang:'Kemanusiaan (GKMP: Mohamaad Fadzeli bin Azam)', subjek:'PJPK', ketua:'Muhammad Amirul Aiman bin Zakaria' },
+    { id:'pan17', bidang:'Kemanusiaan (GKMP: Mohamaad Fadzeli bin Azam)', subjek:'Tasawwur Islam', ketua:'Norihan binti Yusof' },
+    { id:'pan18', bidang:'Teknik & Vokasional (GKMP: Mohd Nizam bin Subani)', subjek:'Asas Sains Komputer (ASK)', ketua:'Norfaizah binti Ismail' },
+    { id:'pan19', bidang:'Teknik & Vokasional (GKMP: Mohd Nizam bin Subani)', subjek:'RBT / Teknologi & Digital', ketua:'Muhammad Syadza bin Yusof' },
+    { id:'pan20', bidang:'Teknik & Vokasional (GKMP: Mohd Nizam bin Subani)', subjek:'Asas Kelestarian', ketua:'Muhammad Syadza bin Yusof' }
+  ],
+  GuruTingkatan: [
+    { id:'gt1', kelas:'1S1', guru:'Tamilvani a/p Krishnan', pembantu:'Norul Hafidzah binti Hassan' },
+    { id:'gt2', kelas:'1S2', guru:'Tanty binti Ramli', pembantu:'Tan Bee Kean' },
+    { id:'gt3', kelas:'2S1', guru:'Lavanya a/p Vejayan', pembantu:'Zaimah binti Samad' },
+    { id:'gt4', kelas:'2S2', guru:'Muhammad Syadza bin Yusof', pembantu:'Mohd Riduwan bin Mohd Yasan' },
+    { id:'gt5', kelas:'3S1', guru:'Siti Nur Hakimah binti Mohd Noor', pembantu:'Mohamaad Fadzeli bin Azam' },
+    { id:'gt6', kelas:'3S2', guru:'Norfaizah binti Ismail', pembantu:'Muhammad Amirul Aiman bin Zakaria' },
+    { id:'gt7', kelas:'4S1', guru:'Norihan binti Yusof', pembantu:'Jessica Chan Lai Peng' },
+    { id:'gt8', kelas:'4S2', guru:'Siti Haniza binti Imran', pembantu:'Nur Aina Najwa binti Mohd Nor' },
+    { id:'gt9', kelas:'4S3', guru:'Nurul Hamizah binti Md Said', pembantu:'Mohd Nizam bin Subani' },
+    { id:'gt10', kelas:'5S1', guru:'Nur Fatin Nazirah binti Rashidi', pembantu:'-' },
+    { id:'gt11', kelas:'5S2', guru:'Norhamizah binti Shafie', pembantu:'Norhayati binti Md. Zain' },
+    { id:'gt12', kelas:'5S3', guru:'Aishah binti A Hamid', pembantu:'Rohana binti Jasmin' }
+  ],
+  JadualPentadbir: [
+    { id:'jp1', minggu:'M1', tarikh:'04.01.2027 - 08.01.2027', pentadbir:'Masnon bin Amat' },
+    { id:'jp2', minggu:'M2', tarikh:'11.01.2027 - 15.01.2027', pentadbir:'Oskasmazila binti Osman' },
+    { id:'jp3', minggu:'M3', tarikh:'18.01.2027 - 22.01.2027', pentadbir:'Zainal bin Mohd Zabir' },
+    { id:'jp4', minggu:'M4', tarikh:'25.01.2027 - 29.01.2027', pentadbir:'Rohana binti Jasmin' },
+    { id:'jp5', minggu:'M5', tarikh:'01.02.2027 - 05.02.2027', pentadbir:'Mohd Riduwan bin Mohd Yasan' },
+    { id:'jp6', minggu:'M6', tarikh:'08.02.2027 - 12.02.2027', pentadbir:'CUTI TAMBAHAN KPM (TAHUN BARU CINA)' },
+    { id:'jp7', minggu:'M7', tarikh:'15.02.2027 - 19.02.2027', pentadbir:'Mohamaad Fadzeli bin Azam' },
+    { id:'jp8', minggu:'M8', tarikh:'22.02.2027 - 26.02.2027', pentadbir:'Mohd Nizam bin Subani' },
+    { id:'jp9', minggu:'M9', tarikh:'01.03.2027 - 05.03.2027', pentadbir:'Masnon bin Amat' },
+    { id:'jp10', minggu:'M10', tarikh:'15.03.2027 - 19.03.2027', pentadbir:'Oskasmazila binti Osman' },
+    { id:'jp11', minggu:'M11', tarikh:'22.03.2027 - 26.03.2027', pentadbir:'Zainal bin Mohd Zabir' },
+    { id:'jp12', minggu:'M12', tarikh:'29.03.2027 - 02.04.2027', pentadbir:'Rohana binti Jasmin' },
+    { id:'jp13', minggu:'M13', tarikh:'05.04.2027 - 09.04.2027', pentadbir:'Mohd Riduwan bin Mohd Yasan' },
+    { id:'jp14', minggu:'M14', tarikh:'12.04.2027 - 16.04.2027', pentadbir:'Mohamaad Fadzeli bin Azam' },
+    { id:'jp15', minggu:'M15', tarikh:'19.04.2027 - 23.04.2027', pentadbir:'Mohd Nizam bin Subani' },
+    { id:'jp16', minggu:'M16', tarikh:'26.04.2027 - 30.04.2027', pentadbir:'Masnon bin Amat' },
+    { id:'jp17', minggu:'M17', tarikh:'03.05.2027 - 07.05.2027', pentadbir:'Oskasmazila binti Osman' },
+    { id:'jp18', minggu:'M18', tarikh:'10.05.2027 - 14.05.2027', pentadbir:'Zainal bin Mohd Zabir' },
+    { id:'jp19', minggu:'M19', tarikh:'17.05.2027 - 21.05.2027', pentadbir:'CUTI TAMBAHAN KPM (RAYA KORBAN / WESAK)' },
+    { id:'jp20', minggu:'M20', tarikh:'07.06.2027 - 11.06.2027', pentadbir:'Rohana binti Jasmin' },
+    { id:'jp21', minggu:'M21', tarikh:'14.06.2027 - 18.06.2027', pentadbir:'Mohd Riduwan bin Mohd Yasan' },
+    { id:'jp22', minggu:'M22', tarikh:'21.06.2027 - 25.06.2027', pentadbir:'Mohamaad Fadzeli bin Azam' },
+    { id:'jp23', minggu:'M23', tarikh:'28.06.2027 - 02.07.2027', pentadbir:'Mohd Nizam bin Subani' },
+    { id:'jp24', minggu:'M24', tarikh:'05.07.2027 - 09.07.2027', pentadbir:'Masnon bin Amat' },
+    { id:'jp25', minggu:'M25', tarikh:'12.07.2027 - 16.07.2027', pentadbir:'Oskasmazila binti Osman' },
+    { id:'jp26', minggu:'M26', tarikh:'19.07.2027 - 23.07.2027', pentadbir:'Zainal bin Mohd Zabir' },
+    { id:'jp27', minggu:'M27', tarikh:'26.07.2027 - 30.07.2027', pentadbir:'Rohana binti Jasmin' },
+    { id:'jp28', minggu:'M28', tarikh:'02.08.2027 - 06.08.2027', pentadbir:'Mohd Riduwan bin Mohd Yasan' },
+    { id:'jp29', minggu:'M29', tarikh:'09.08.2027 - 13.08.2027', pentadbir:'Mohamaad Fadzeli bin Azam' },
+    { id:'jp30', minggu:'M30', tarikh:'16.08.2027 - 20.08.2027', pentadbir:'Mohd Nizam bin Subani' },
+    { id:'jp31', minggu:'M31', tarikh:'23.08.2027 - 27.08.2027', pentadbir:'Masnon bin Amat' },
+    { id:'jp32', minggu:'M32', tarikh:'06.09.2027 - 10.09.2027', pentadbir:'Oskasmazila binti Osman' },
+    { id:'jp33', minggu:'M33', tarikh:'13.09.2027 - 17.09.2027', pentadbir:'Zainal bin Mohd Zabir' },
+    { id:'jp34', minggu:'M34', tarikh:'20.09.2027 - 24.09.2027', pentadbir:'Rohana binti Jasmin' },
+    { id:'jp35', minggu:'M35', tarikh:'27.09.2027 - 01.10.2027', pentadbir:'Mohd Riduwan bin Mohd Yasan' },
+    { id:'jp36', minggu:'M36', tarikh:'04.10.2027 - 08.10.2027', pentadbir:'Mohamaad Fadzeli bin Azam' },
+    { id:'jp37', minggu:'M37', tarikh:'11.10.2027 - 15.10.2027', pentadbir:'Mohd Nizam bin Subani' },
+    { id:'jp38', minggu:'M38', tarikh:'18.10.2027 - 22.10.2027', pentadbir:'Masnon bin Amat' },
+    { id:'jp39', minggu:'M39', tarikh:'25.10.2027 - 29.10.2027', pentadbir:'Oskasmazila binti Osman' },
+    { id:'jp40', minggu:'M40', tarikh:'01.11.2027 - 05.11.2027', pentadbir:'Zainal bin Mohd Zabir' },
+    { id:'jp41', minggu:'M41', tarikh:'08.11.2027 - 12.11.2027', pentadbir:'Rohana binti Jasmin' },
+    { id:'jp42', minggu:'M42', tarikh:'15.11.2027 - 19.11.2027', pentadbir:'Mohd Riduwan bin Mohd Yasan' },
+    { id:'jp43', minggu:'M43', tarikh:'22.11.2027 - 26.11.2027', pentadbir:'Mohamaad Fadzeli bin Azam' },
+    { id:'jp44', minggu:'M44', tarikh:'29.11.2027 - 03.12.2027', pentadbir:'Mohd Nizam bin Subani' }
+  ],
+  JadualBertugas: [
+    { id:'jb1', minggu:'M1 (04-08 Jan)', guru:'Muhammad Syadza bin Yusof (K), Zaimah binti Samad, Lavanya a/p Vejayan', pemantau:'Mohamaad Fadzeli bin Azam' },
+    { id:'jb2', minggu:'M2 (11-15 Jan)', guru:'Muhammad Amirul Aiman bin Zakaria (K), Tanty binti Ramli, Tamilvani a/p Krishnan', pemantau:'Mohd Nizam bin Subani' },
+    { id:'jb3', minggu:'M3 (18-22 Jan)', guru:'Norihan binti Yusof (K), Nur Fatin Nazirah binti Rashidi, Siti Nur Hakimah binti Mohd Noor', pemantau:'Mohd Riduwan bin Mohd Yasan' },
+    { id:'jb4', minggu:'M4 (25-29 Jan)', guru:'Tan Bee Kean (K), Nur Aina Najwa binti Mohd Nor, Norhamizah binti Shafie', pemantau:'Rohana binti Jasmin' },
+    { id:'jb5', minggu:'M5 (01-05 Feb)', guru:'Norfaizah binti Ismail (K), Jessica Chan Lai Peng, Aishah binti A Hamid', pemantau:'Mohd Nizam bin Subani' },
+    { id:'jb6', minggu:'M6 (08-12 Feb)', guru:'CUTI TAHUN BARU CINA', pemantau:'-' },
+    { id:'jb7', minggu:'M7 (15-19 Feb)', guru:'Siti Haniza binti Imran (K), Nurul Hamizah binti Md Said, Norhayati binti Md. Zain', pemantau:'Mohd Riduwan bin Mohd Yasan' },
+    { id:'jb8', minggu:'M8 (22-26 Feb)', guru:'Zaimah binti Samad (K), Muhammad Syadza bin Yusof, Lavanya a/p Vejayan', pemantau:'Rohana binti Jasmin' },
+    { id:'jb9', minggu:'M9 (01-05 Mac)', guru:'Tanty binti Ramli (K), Muhammad Amirul Aiman bin Zakaria, Tamilvani a/p Krishnan', pemantau:'Mohamaad Fadzeli bin Azam' },
+    { id:'jb10', minggu:'M10 (15-19 Mac)', guru:'Nur Fatin Nazirah binti Rashidi (K), Norihan binti Yusof, Siti Nur Hakimah binti Mohd Noor', pemantau:'Mohd Riduwan bin Mohd Yasan' },
+    { id:'jb11', minggu:'M11 (22-26 Mac)', guru:'Nur Aina Najwa binti Mohd Nor (K), Tan Bee Kean, Norhamizah binti Shafie', pemantau:'Rohana binti Jasmin' },
+    { id:'jb12', minggu:'M12 (29 Mac-02 Apr)', guru:'Jessica Chan Lai Peng (K), Norfaizah binti Ismail, Aishah binti A Hamid', pemantau:'Mohd Nizam bin Subani' },
+    { id:'jb13', minggu:'M13 (05-09 Apr)', guru:'Nurul Hamizah binti Md Said (K), Siti Haniza binti Imran, Norhayati binti Md. Zain', pemantau:'Mohamaad Fadzeli bin Azam' },
+    { id:'jb14', minggu:'M14 (12-16 Apr)', guru:'Lavanya a/p Vejayan (K), Muhammad Syadza bin Yusof, Zaimah binti Samad', pemantau:'Rohana binti Jasmin' },
+    { id:'jb15', minggu:'M15 (19-23 Apr)', guru:'Tamilvani a/p Krishnan (K), Muhammad Amirul Aiman bin Zakaria, Tanty binti Ramli', pemantau:'Mohd Nizam bin Subani' },
+    { id:'jb16', minggu:'M16 (26-30 Apr)', guru:'Siti Nur Hakimah binti Mohd Noor (K), Norihan binti Yusof, Nur Fatin Nazirah binti Rashidi', pemantau:'Mohd Riduwan bin Mohd Yasan' },
+    { id:'jb17', minggu:'M17 (03-07 Mei)', guru:'Norhamizah binti Shafie (K), Tan Bee Kean, Nur Aina Najwa binti Mohd Nor', pemantau:'Mohamaad Fadzeli bin Azam' },
+    { id:'jb18', minggu:'M18 (10-14 Mei)', guru:'Aishah binti A Hamid (K), Norfaizah binti Ismail, Jessica Chan Lai Peng', pemantau:'Mohd Nizam bin Subani' },
+    { id:'jb19', minggu:'M19 (17-21 Mei)', guru:'CUTI HARI RAYA KORBAN / HARI WESAK', pemantau:'-' },
+    { id:'jb20', minggu:'M20 (07-11 Jun)', guru:'Muhammad Syadza bin Yusof (K), Zaimah binti Samad, Lavanya a/p Vejayan', pemantau:'Rohana binti Jasmin' },
+    { id:'jb21', minggu:'M21 (14-18 Jun)', guru:'Muhammad Amirul Aiman bin Zakaria (K), Tanty binti Ramli, Tamilvani a/p Krishnan', pemantau:'Mohamaad Fadzeli bin Azam' },
+    { id:'jb22', minggu:'M22 (21-25 Jun)', guru:'Norihan binti Yusof (K), Nur Fatin Nazirah binti Rashidi, Siti Nur Hakimah binti Mohd Noor', pemantau:'Mohd Riduwan bin Mohd Yasan' },
+    { id:'jb23', minggu:'M23 (28 Jun-02 Jul)', guru:'Tan Bee Kean (K), Nur Aina Najwa binti Mohd Nor, Norhamizah binti Shafie', pemantau:'Rohana binti Jasmin' },
+    { id:'jb24', minggu:'M24 (05-09 Jul)', guru:'Norfaizah binti Ismail (K), Jessica Chan Lai Peng, Aishah binti A Hamid', pemantau:'Mohd Nizam bin Subani' },
+    { id:'jb25', minggu:'M25 (12-16 Jul)', guru:'Siti Haniza binti Imran (K), Nurul Hamizah binti Md Said, Norhayati binti Md. Zain', pemantau:'Mohamaad Fadzeli bin Azam' },
+    { id:'jb26', minggu:'M26 (19-23 Jul)', guru:'Zaimah binti Samad (K), Muhammad Syadza bin Yusof, Lavanya a/p Vejayan', pemantau:'Rohana binti Jasmin' },
+    { id:'jb27', minggu:'M27 (26-30 Jul)', guru:'Tanty binti Ramli (K), Muhammad Amirul Aiman bin Zakaria, Tamilvani a/p Krishnan', pemantau:'Mohd Nizam bin Subani' },
+    { id:'jb28', minggu:'M28 (02-06 Ogos)', guru:'Nur Fatin Nazirah binti Rashidi (K), Norihan binti Yusof, Siti Nur Hakimah binti Mohd Noor', pemantau:'Mohd Riduwan bin Mohd Yasan' },
+    { id:'jb29', minggu:'M29 (09-13 Ogos)', guru:'Norhamizah binti Shafie (K), Tan Bee Kean, Nur Aina Najwa binti Mohd Nor', pemantau:'Mohamaad Fadzeli bin Azam' },
+    { id:'jb30', minggu:'M30 (16-20 Ogos)', guru:'Jessica Chan Lai Peng (K), Norfaizah binti Ismail, Aishah binti A Hamid', pemantau:'Mohamaad Fadzeli bin Azam' },
+    { id:'jb31', minggu:'M31 (23-27 Ogos)', guru:'Nurul Hamizah binti Md Said (K), Siti Haniza binti Imran, Norhayati binti Md. Zain', pemantau:'Mohd Nizam bin Subani' },
+    { id:'jb32', minggu:'M32 (06-10 Sep)', guru:'Lavanya a/p Vejayan (K), Muhammad Syadza bin Yusof, Zaimah binti Samad', pemantau:'Mohd Riduwan bin Mohd Yasan' },
+    { id:'jb33', minggu:'M33 (13-17 Sep)', guru:'Tamilvani a/p Krishnan (K), Muhammad Amirul Aiman bin Zakaria, Tanty binti Ramli', pemantau:'Rohana binti Jasmin' },
+    { id:'jb34', minggu:'M34 (20-24 Sep)', guru:'Siti Nur Hakimah binti Mohd Noor (K), Norihan binti Yusof, Nur Fatin Nazirah binti Rashidi', pemantau:'Mohd Nizam bin Subani' },
+    { id:'jb35', minggu:'M35 (27 Sep-01 Okt)', guru:'Norhamizah binti Shafie (K), Tan Bee Kean, Nur Aina Najwa binti Mohd Nor', pemantau:'Mohd Riduwan bin Mohd Yasan' },
+    { id:'jb36', minggu:'M36 (04-08 Okt)', guru:'Aishah binti A Hamid (K), Norfaizah binti Ismail, Jessica Chan Lai Peng', pemantau:'Rohana binti Jasmin' },
+    { id:'jb37', minggu:'M37 (11-15 Okt)', guru:'Norhayati binti Md. Zain (K), Siti Haniza binti Imran, Nurul Hamizah binti Md Said', pemantau:'Mohamaad Fadzeli bin Azam' },
+    { id:'jb38', minggu:'M38 (18-22 Okt)', guru:'Muhammad Syadza bin Yusof (K), Zaimah binti Samad, Lavanya a/p Vejayan', pemantau:'Mohd Riduwan bin Mohd Yasan' },
+    { id:'jb39', minggu:'M39 (25-29 Okt)', guru:'Muhammad Amirul Aiman bin Zakaria (K), Tanty binti Ramli, Tamilvani a/p Krishnan', pemantau:'Rohana binti Jasmin' },
+    { id:'jb40', minggu:'M40 (01-05 Nov)', guru:'Norihan binti Yusof (K), Nur Fatin Nazirah binti Rashidi, Siti Nur Hakimah binti Mohd Noor', pemantau:'Mohd Nizam bin Subani' },
+    { id:'jb41', minggu:'M41 (08-12 Nov)', guru:'Tan Bee Kean (K), Nur Aina Najwa binti Mohd Nor, Norhamizah binti Shafie', pemantau:'Mohamaad Fadzeli bin Azam' },
+    { id:'jb42', minggu:'M42 (15-19 Nov)', guru:'Norfaizah binti Ismail (K), Jessica Chan Lai Peng, Aishah binti A Hamid', pemantau:'Rohana binti Jasmin' },
+    { id:'jb43', minggu:'M43 (22-26 Nov)', guru:'Siti Haniza binti Imran (K), Nurul Hamizah binti Md Said, Norhayati binti Md. Zain', pemantau:'Mohd Nizam bin Subani' },
+    { id:'jb44', minggu:'M44 (29 Nov-03 Dis)', guru:'Zaimah binti Samad (K), Muhammad Syadza bin Yusof, Lavanya a/p Vejayan', pemantau:'Mohd Riduwan bin Mohd Yasan' }
+  ],
+  Kokurikulum: [
+    // KELAB & PERSATUAN
+    { id:'ko1', kategori:'Kelab & Persatuan', unit:'Kelab Kerjaya', guru:'Norul Hafidzah binti Hassan (K), Norhayati binti Md. Zain, Nur Fatin Nazirah binti Rashidi', kpi:'100% ahli sertai program sekolah; >=10 negeri' },
+    { id:'ko2', kategori:'Kelab & Persatuan', unit:'Kelab Rukun Negara / KPJ', guru:'Tamilvani a/p Krishnan (K), Zaimah binti Samad, Nurul Hamizah binti Md Said', kpi:'100% ahli sekolah; >=10 negeri & kebangsaan' },
+    { id:'ko3', kategori:'Kelab & Persatuan', unit:'Kelab Pelaburan Bijak PNB', guru:'Tanty binti Ramli (K), Norihan binti Yusof, Aishah binti A Hamid', kpi:'100% ahli sekolah; >=10 negeri & kebangsaan' },
+    { id:'ko4', kategori:'Kelab & Persatuan', unit:'Kelab STEM', guru:'Nur Aina Najwa binti Mohd Nor (K), Norfaizah binti Ismail, Muhammad Syadza bin Yusof', kpi:'100% ahli sekolah; Emas peringkat kebangsaan' },
+    { id:'ko5', kategori:'Kelab & Persatuan', unit:'Persatuan Agama Islam', guru:'Siti Haniza binti Imran (K), Siti Nur Hakimah binti Mohd Noor, Muhammad Amirul Aiman bin Zakaria', kpi:'100% ahli sekolah; >=10 peringkat daerah' },
+    { id:'ko6', kategori:'Kelab & Persatuan', unit:'Persatuan Bahasa (BM/BI/BC)', guru:'Norhamizah binti Shafie (K), Jessica Chan Lai Peng, Tan Bee Kean', kpi:'100% ahli sekolah; >=10 peringkat daerah' },
+    // BADAN BERUNIFORM
+    { id:'ko7', kategori:'Badan Beruniform', unit:'Kadet Remaja Sekolah (KRS)', guru:'Zaimah binti Samad (K), Norhayati binti Md. Zain, Norul Hafidzah binti Hassan', kpi:'100% sekolah; >=10 daerah' },
+    { id:'ko8', kategori:'Badan Beruniform', unit:'Pergerakan Puteri Islam (PPIM)', guru:'Siti Nur Hakimah binti Mohd Noor (K), Siti Haniza binti Imran, Norihan binti Yusof', kpi:'100% sekolah; >=10 daerah, negeri & kebangsaan' },
+    { id:'ko9', kategori:'Badan Beruniform', unit:'Kor Kadet Polis', guru:'Muhammad Syadza bin Yusof (K), Nur Aina Najwa binti Mohd Nor, Aishah binti A Hamid', kpi:'100% sekolah; >=10 daerah' },
+    { id:'ko10', kategori:'Badan Beruniform', unit:'St. John Ambulans Malaysia', guru:'Lavanya a/p Vejayan (K), Tan Bee Kean, Nurul Hamizah binti Md Said', kpi:'100% sekolah; >=10 daerah' },
+    { id:'ko11', kategori:'Badan Beruniform', unit:'Kadet Bomba & Penyelamat', guru:'Muhammad Amirul Aiman bin Zakaria (K), Norhamizah binti Shafie, Norfaizah binti Ismail', kpi:'100% sekolah; >=10 daerah' },
+    { id:'ko12', kategori:'Badan Beruniform', unit:'Persekutuan Pengakap Malaysia', guru:'Nur Fatin Nazirah binti Rashidi (K), Tamilvani a/p Krishnan, Jessica Chan Lai Peng', kpi:'100% sekolah; >=10 daerah, negeri & kebangsaan' },
+    // 1M1S
+    { id:'ko13', kategori:'Sukan & Permainan (1M1S)', unit:'Bola Tampar', guru:'Norhayati binti Md. Zain (K), Norul Hafidzah binti Hassan, Siti Haniza binti Imran', kpi:'100% ahli sertai pertandingan sekolah' },
+    { id:'ko14', kategori:'Sukan & Permainan (1M1S)', unit:'Sepak Takraw', guru:'Muhammad Syadza bin Yusof (K), Nur Aina Najwa binti Mohd Nor, Tamilvani a/p Krishnan', kpi:'100% ahli sertai pertandingan sekolah' },
+    { id:'ko15', kategori:'Sukan & Permainan (1M1S)', unit:'Bola Sepak', guru:'Norihan binti Yusof (K), Siti Nur Hakimah binti Mohd Noor, Nur Fatin Nazirah binti Rashidi', kpi:'100% ahli sertai pertandingan sekolah' },
+    { id:'ko16', kategori:'Sukan & Permainan (1M1S)', unit:'Catur', guru:'Nurul Hamizah binti Md Said (K), Jessica Chan Lai Peng, Zaimah binti Samad', kpi:'100% sekolah; Penglibatan daerah' },
+    { id:'ko17', kategori:'Sukan & Permainan (1M1S)', unit:'Badminton', guru:'Norhamizah binti Shafie (K), Aishah binti A Hamid', kpi:'100% ahli sertai pertandingan sekolah' },
+    { id:'ko18', kategori:'Sukan & Permainan (1M1S)', unit:'Kriket (Kebitaraan)', guru:'Muhammad Amirul Aiman bin Zakaria (K), Lavanya a/p Vejayan, Norfaizah binti Ismail, Tanty binti Ramli', kpi:'Johan daerah; Penglibatan negeri & kebangsaan' },
+    // PASUKAN ELIT & RUMAH SUKAN
+    { id:'ko19', kategori:'Pasukan Elit Sekolah', unit:'Pasukan Kriket', guru:'Lavanya a/p Vejayan (Pengurus), Muhammad Amirul Aiman bin Zakaria (Ketua Jurulatih), Norfaizah binti Ismail', kpi:'100% kesediaan daerah/negeri/kebangsaan' },
+    { id:'ko20', kategori:'Pasukan Elit Sekolah', unit:'Pasukan Balapan & Padang', guru:'Muhammad Amirul Aiman bin Zakaria (Pengurus), Muhammad Syadza bin Yusof (Ketua Jurulatih), Lavanya a/p Vejayan, Siti Haniza binti Imran', kpi:'100% kesediaan peringkat daerah' },
+    { id:'ko21', kategori:'Pasukan Elit Sekolah', unit:'Pasukan STEM', guru:'Nur Aina Najwa binti Mohd Nor (Pengurus), Norfaizah binti Ismail (Ketua Jurulatih), Muhammad Syadza bin Yusof', kpi:'100% kesediaan daerah/negeri/kebangsaan' },
+    { id:'ko22', kategori:'Rumah Sukan', unit:'Rumah Hatiora (Hijau)', guru:'Penasihat: Rohana binti Jasmin • Lavanya a/p Vejayan (K), Siti Nur Hakimah binti Mohd Noor, Tan Bee Kean, Muhammad Syadza bin Yusof', kpi:'Sukan Untuk Semua' },
+    { id:'ko23', kategori:'Rumah Sukan', unit:'Rumah Mawar (Merah)', guru:'Penasihat: Mohd Riduwan bin Mohd Yasan • Zaimah binti Samad (K), Aishah binti A Hamid, Norfaizah binti Ismail, Norihan binti Yusof', kpi:'Sukan Untuk Semua' },
+    { id:'ko24', kategori:'Rumah Sukan', unit:'Rumah Browalia (Biru)', guru:'Penasihat: Mohamaad Fadzeli bin Azam • Siti Haniza binti Imran (K), Norhayati binti Md. Zain, Norhamizah binti Shafie, Nur Aina Najwa binti Mohd Nor, Norul Hafidzah binti Hassan', kpi:'Sukan Untuk Semua' },
+    { id:'ko25', kategori:'Rumah Sukan', unit:'Rumah Kekwa (Kuning)', guru:'Penasihat: Mohd Nizam bin Subani • Nur Fatin Nazirah binti Rashidi (K), Tanty binti Ramli, Jessica Chan Lai Peng, Nurul Hamizah binti Md Said, Tamilvani a/p Krishnan', kpi:'Sukan Untuk Semua' }
+  ],
+  Takwim: [
+    { id:'tk1', bulan:'Januari', tarikh:'01 Jan 2027', bidang:'Pengurusan', aktiviti:'Mesyuarat Guru Kali Pertama' },
+    { id:'tk2', bulan:'Januari', tarikh:'02 Jan 2027', bidang:'HEM', aktiviti:'Pendaftaran Pelajar T1-T5 & Pengurusan Kelas' },
+    { id:'tk3', bulan:'Januari', tarikh:'04 Jan 2027', bidang:'HEM', aktiviti:'Program Selamat Kembali ke Sekolah, Jom ke Sekolah & Orientasi T1' },
+    { id:'tk4', bulan:'Januari', tarikh:'05 Jan 2027', bidang:'Kokurikulum', aktiviti:'Mesyuarat Agung Rumah Sukan (RS01)' },
+    { id:'tk5', bulan:'Januari', tarikh:'14 Jan 2027', bidang:'Kokurikulum', aktiviti:'Kejohanan Merentas Desa Ke-26' },
+    { id:'tk6', bulan:'Januari', tarikh:'18 Jan 2027', bidang:'HEM', aktiviti:'Pelancaran Program Mentor Mentee & Perhimpunan Koku' },
+    { id:'tk7', bulan:'Januari', tarikh:'26-27 Jan 2027', bidang:'Kokurikulum', aktiviti:'Sukantara (RS08 & RS09)' },
+    { id:'tk8', bulan:'Januari', tarikh:'29 Jan 2027', bidang:'HEM', aktiviti:'Watikah Pelantikan Badan Kepimpinan Sekolah' },
+    { id:'tk9', bulan:'Januari', tarikh:'30-31 Jan 2027', bidang:'Pengurusan', aktiviti:'Team Building SEMEKAR' },
+    { id:'tk10', bulan:'Februari', tarikh:'02-03 Feb 2027', bidang:'Kokurikulum', aktiviti:'Mesyuarat Agung Sukan Permainan (SP01) & Unit Beruniform (UB01)' },
+    { id:'tk11', bulan:'Februari', tarikh:'05-12 Feb 2027', bidang:'Cuti', aktiviti:'Cuti Tahun Baru Cina & Cuti Tambahan KPM' },
+    { id:'tk12', bulan:'Februari', tarikh:'16 Feb 2027', bidang:'Kokurikulum', aktiviti:'Mesyuarat Agung Kelab & Persatuan (KP01)' },
+    { id:'tk13', bulan:'Mac', tarikh:'01-05 Mac 2027', bidang:'Kurikulum', aktiviti:'Minggu Sains dan Matematik & Pelancaran Safe Zone' },
+    { id:'tk14', bulan:'Mac', tarikh:'06-14 Mac 2027', bidang:'Cuti', aktiviti:'Cuti Penggal 1 & Hari Raya Puasa (10-11 Mac)' },
+    { id:'tk15', bulan:'Mac', tarikh:'15 Mac 2027', bidang:'Kurikulum', aktiviti:'Sambutan Hari Pi & Pencerapan Kendiri Guru' },
+    { id:'tk16', bulan:'Mac', tarikh:'23 Mac 2027', bidang:'Cuti', aktiviti:'Cuti Hari Keputeraan Sultan Johor' },
+    { id:'tk17', bulan:'Mac', tarikh:'30-31 Mac 2027', bidang:'Kokurikulum', aktiviti:'Acara Awal Sukan & Saringan Minda Sihat 1' },
+    { id:'tk18', bulan:'April', tarikh:'02 Apr 2027', bidang:'Pengurusan', aktiviti:'Mesyuarat Agung PIBG' },
+    { id:'tk19', bulan:'April', tarikh:'08 Apr 2027', bidang:'Kokurikulum', aktiviti:'Kejohanan Sukan Ke-27 & Dialog Prestasi SPM 2026' },
+    { id:'tk20', bulan:'April', tarikh:'19-23 Apr 2027', bidang:'HEM', aktiviti:'Minggu PPDa & Sambutan Hari Lahir Bulan 1-5' },
+    { id:'tk21', bulan:'April', tarikh:'26-29 Apr 2027', bidang:'Kurikulum', aktiviti:'Peperiksaan Pertengahan Tahun (Bermula)' },
+    { id:'tk22', bulan:'Mei', tarikh:'03-13 Mei 2027', bidang:'Kurikulum', aktiviti:'Peperiksaan Pertengahan Tahun (Bersambung)' },
+    { id:'tk23', bulan:'Mei', tarikh:'17-21 Mei 2027', bidang:'Cuti', aktiviti:'Cuti Hari Raya Korban & Hari Wesak' },
+    { id:'tk24', bulan:'Mei', tarikh:'22 Mei-06 Jun', bidang:'Cuti', aktiviti:'Cuti Pertengahan Tahun 2027' },
+    { id:'tk25', bulan:'Jun', tarikh:'07 Jun 2027', bidang:'Cuti', aktiviti:'Hari Keputeraan YDPA' },
+    { id:'tk26', bulan:'Jun', tarikh:'16 Jun 2027', bidang:'Kurikulum', aktiviti:'Pelancaran Bulan Bahasa' },
+    { id:'tk27', bulan:'Jun', tarikh:'21 Jun 2027', bidang:'Kurikulum', aktiviti:'Pelancaran LEAD’S STAR SPM Batch 10' },
+    { id:'tk28', bulan:'Julai', tarikh:'05-30 Jul 2027', bidang:'Kurikulum', aktiviti:'Bulan Sains & Matematik (Karnival STEM 30 Julai)' },
+    { id:'tk29', bulan:'Julai', tarikh:'12-16 Jul 2027', bidang:'Kurikulum', aktiviti:'Minggu Teknik dan Vokasional' },
+    { id:'tk30', bulan:'Ogos', tarikh:'02-13 Ogos 2027', bidang:'Kurikulum', aktiviti:'Peperiksaan Percubaan SPM' },
+    { id:'tk31', bulan:'Ogos', tarikh:'16 Ogos 2027', bidang:'Cuti', aktiviti:'Cuti Gantian Sambutan Maulidur Rasul' },
+    { id:'tk32', bulan:'Ogos', tarikh:'23 Ogos 2027', bidang:'Kurikulum', aktiviti:'Pelancaran Sambutan Bulan Kemerdekaan & Bulan Sains Sosial' },
+    { id:'tk33', bulan:'Ogos', tarikh:'28 Ogos-05 Sep', bidang:'Cuti', aktiviti:'Cuti Penggal 2 Tahun 2027' },
+    { id:'tk34', bulan:'September', tarikh:'15-16 Sep 2027', bidang:'Pengurusan', aktiviti:'Penutupan Bulan Kemerdekaan & Cuti Hari Malaysia' },
+    { id:'tk35', bulan:'September', tarikh:'30 Sep 2027', bidang:'Kokurikulum', aktiviti:'Hari Q & Jamuan Badan Kepimpinan Sekolah' },
+    { id:'tk36', bulan:'Oktober', tarikh:'05 Okt 2027', bidang:'Kokurikulum', aktiviti:'Hari Sukan Negara (Jom Sihat)' },
+    { id:'tk37', bulan:'Oktober', tarikh:'05-15 Okt 2027', bidang:'Kurikulum', aktiviti:'UASA / Peperiksaan Akhir Tahun' },
+    { id:'tk38', bulan:'Oktober', tarikh:'15 Okt 2027', bidang:'HEM', aktiviti:'Solat Hajat Perdana & Restu Ilmu Calon SPM 2027' },
+    { id:'tk39', bulan:'Oktober', tarikh:'18-21 Okt 2027', bidang:'Kurikulum', aktiviti:'UBBM (SPM)' },
+    { id:'tk40', bulan:'Oktober', tarikh:'27-29 Okt 2027', bidang:'Cuti', aktiviti:'Cuti Hari Deepavali & Cuti Tambahan KPM' },
+    { id:'tk41', bulan:'November', tarikh:'01-18 Nov 2027', bidang:'Kurikulum', aktiviti:'Peperiksaan SPM 2027' },
+    { id:'tk42', bulan:'November', tarikh:'09-10 Nov 2027', bidang:'Kokurikulum', aktiviti:'Kem Titan' },
+    { id:'tk43', bulan:'November', tarikh:'13-14 Nov 2027', bidang:'Pengurusan', aktiviti:'Hari Keluarga SEMEKAR' },
+    { id:'tk44', bulan:'Disember', tarikh:'04-31 Dis 2027', bidang:'Cuti', aktiviti:'Cuti Akhir Persekolahan Tahun 2027' }
+  ]
+};
+
+// State aplikasi
+let DB = JSON.parse(localStorage.getItem('semekar_db_2027') || 'null') || structuredClone(DEFAULT_DATA);
+
+function saveLocal() {
+  localStorage.setItem('semekar_db_2027', JSON.stringify(DB));
+}
+
+// =========================================================================
+// INTEGRASI GOOGLE SHEETS (FETCH API)
+// =========================================================================
+async function loadFromSheets() {
+  if (!GAS_URL) return;
+  setSyncStatus('Menyegerak...', 'bg-amber-500 text-blue-950');
+  try {
+    const res = await fetch(GAS_URL);
+    const json = await res.json();
+    if (json.ok && json.hasData) {
+      Object.keys(DEFAULT_DATA).forEach(k => {
+        if (Array.isArray(json.data[k]) && json.data[k].length > 0) DB[k] = json.data[k];
+      });
+      saveLocal();
+      render();
+      setSyncStatus('Sheets Aktif', 'bg-emerald-600 text-white');
+    } else {
+      setSyncStatus('Sheets Kosong (Guna Data Lalai)', 'bg-blue-800 text-blue-100');
+    }
+  } catch (e) {
+    setSyncStatus('Ralat Sambungan Sheets', 'bg-red-600 text-white');
+  }
+}
+
+async function pushCollectionToSheets(collectionName) {
+  saveLocal();
+  if (!GAS_URL || !isAdmin) return;
+  try {
+    await fetch(GAS_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'saveCollection',
+        username: adminCreds.username,
+        password: adminCreds.password,
+        collection: collectionName,
+        items: DB[collectionName]
+      })
+    });
+  } catch (e) { console.error(e); }
+}
+
+async function syncAllToSheets() {
+  if (!GAS_URL) return alert('Sila masukkan URL Web App Google Apps Script terlebih dahulu.');
+  setSyncStatus('Menghantar Semua...', 'bg-amber-500 text-blue-950');
+  try {
+    const res = await fetch(GAS_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'syncAll',
+        username: adminCreds.username,
+        password: adminCreds.password,
+        data: DB
+      })
+    });
+    const json = await res.json();
+    alert(json.ok ? json.message : ('Ralat: ' + json.error));
+    setSyncStatus(json.ok ? 'Sheets Disegerak' : 'Ralat', json.ok ? 'bg-emerald-600 text-white' : 'bg-red-600 text-white');
+  } catch (e) {
+    alert('Gagal menyambung ke Google Sheets.');
+  }
+}
+
+function setSyncStatus(text, cls) {
+  const el = document.getElementById('syncBadge');
+  el.className = `hidden sm:inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full ${cls}`;
+  el.innerHTML = `<i class="fa-solid fa-database text-[10px]"></i> ${text}`;
+}
+
+// =========================================================================
+// LOG MASUK ADMIN
+// =========================================================================
+function openLoginModal() {
+  if (isAdmin) {
+    if (confirm('Log keluar daripada Mod Admin?')) {
+      isAdmin = false;
+      adminCreds = { username: '', password: '' };
+      updateAdminUI();
+      if (activeTab === 'admin') activeTab = 'utama';
+      render();
+    }
+    return;
+  }
+  document.getElementById('loginErr').classList.add('hidden');
+  document.getElementById('loginModal').classList.replace('hidden', 'flex');
+}
+
+async function handleLogin(e) {
+  e.preventDefault();
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+  const errEl = document.getElementById('loginErr');
+
+  if (GAS_URL) {
+    try {
+      const res = await fetch(GAS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'login', username: u, password: p })
+      });
+      const json = await res.json();
+      if (json.ok) {
+        isAdmin = true;
+        adminCreds = { username: u, password: p };
+        closeModal('loginModal');
+        updateAdminUI();
+        render();
+        return;
+      } else {
+        errEl.textContent = json.message || 'Log masuk gagal.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+    } catch (err) {
+      errEl.textContent = 'Gagal menyambung ke Google Sheets. Semak URL Web App.';
+      errEl.classList.remove('hidden');
+      return;
+    }
+  } else {
+    // Mod Tempatan (Lalai sebelum URL Google Sheets dimasukkan)
+    if (u === 'admin' && p === 'semekar@123') {
+      isAdmin = true;
+      adminCreds = { username: u, password: p };
+      closeModal('loginModal');
+      updateAdminUI();
+      render();
+    } else {
+      errEl.textContent = 'Nama pengguna atau kata laluan salah.';
+      errEl.classList.remove('hidden');
+    }
+  }
+}
+
+function updateAdminUI() {
+  const btn = document.getElementById('adminBtn');
+  const nav = document.getElementById('adminNavBtn');
+  if (isAdmin) {
+    btn.className = 'bg-emerald-500 hover:bg-emerald-400 text-white font-semibold text-xs sm:text-sm px-3 py-1.5 rounded-lg transition flex items-center gap-1.5';
+    btn.innerHTML = '<i class="fa-solid fa-unlock"></i> <span>Admin Aktif (Keluar)</span>';
+    nav.classList.remove('hidden');
+  } else {
+    btn.className = 'bg-amber-400 hover:bg-amber-300 text-blue-950 font-semibold text-xs sm:text-sm px-3 py-1.5 rounded-lg transition flex items-center gap-1.5';
+    btn.innerHTML = '<i class="fa-solid fa-lock"></i> <span>Log Masuk Admin</span>';
+    nav.classList.add('hidden');
+  }
+}
+
+// =========================================================================
+// CARIAN TUGAS GURU (GLOBAL SEARCH)
+// =========================================================================
+function getTeacherTasks(query) {
+  const q = query.toLowerCase().trim();
+  if (!q) return null;
+  // Bersihkan gelaran untuk carian lebih tepat
+  const clean = q.replace(/^(en\.|pn\.|cik|hj\.|hjh\.|cikgu|ustazah)\s+/i, '');
+  const match = txt => (txt || '').toLowerCase().includes(clean);
+
+  return {
+    jk: DB.Jawatankuasa.filter(x => match(x.pengerusi) || match(x.setiausaha) || match(x.ajk)),
+    panitia: DB.Panitia.filter(x => match(x.ketua) || match(x.bidang)),
+    bilik: DB.BilikKhas.filter(x => match(x.penjaga)),
+    kelas: DB.GuruTingkatan.filter(x => match(x.guru) || match(x.pembantu)),
+    koku: DB.Kokurikulum.filter(x => match(x.guru)),
+    pentadbir: DB.JadualPentadbir.filter(x => match(x.pentadbir)),
+    bertugas: DB.JadualBertugas.filter(x => match(x.guru) || match(x.pemantau))
+  };
+}
+
+function openTeacherModal(stafName) {
+  const staf = DB.Staf.find(s => s.nama === stafName) || { nama: stafName, jawatan: 'Warga SEMEKAR', gred: '-' };
+  const t = getTeacherTasks(staf.nama);
+  document.getElementById('tmName').textContent = staf.nama;
+  document.getElementById('tmMeta').textContent = `${staf.jawatan} • Gred ${staf.gred} • Fail: ${staf.fail || '-'}`;
+
+  let html = '';
+  const addSec = (title, color, arr, fmt) => {
+    if (!arr.length) return;
+    html += `<div><h4 class="font-bold text-xs uppercase tracking-wider ${color} mb-1.5">${title} (${arr.length})</h4><ul class="space-y-1">${arr.map(fmt).join('')}</ul></div>`;
+  };
+  addSec('Jawatankuasa Sekolah', 'text-blue-800', t.jk, x => `<li class="p-2 bg-slate-50 rounded border text-xs"><span class="font-semibold">[${x.bidang}] ${x.nama}</span></li>`);
+  addSec('Ketua Panitia / Bidang', 'text-indigo-800', t.panitia, x => `<li class="p-2 bg-indigo-50/50 rounded border text-xs"><b>${x.subjek}</b> (${x.bidang})</li>`);
+  addSec('Guru Tingkatan / Pembantu', 'text-emerald-800', t.kelas, x => `<li class="p-2 bg-emerald-50/50 rounded border text-xs">Kelas <b>${x.kelas}</b> — Guru: ${x.guru} | Pembantu: ${x.pembantu}</li>`);
+  addSec('Kokurikulum & Rumah Sukan', 'text-amber-800', t.koku, x => `<li class="p-2 bg-amber-50/50 rounded border text-xs"><b>${x.unit}</b> (${x.kategori})</li>`);
+  addSec('Penjaga Bilik Khas', 'text-purple-800', t.bilik, x => `<li class="p-2 bg-purple-50/50 rounded border text-xs"><b>${x.bilik}</b></li>`);
+  addSec('Minggu Bertugas (Pentadbir / Guru)', 'text-rose-800', [...t.pentadbir.map(x=>`${x.minggu} (${x.tarikh}) - Pentadbir`), ...t.bertugas.map(x=>`${x.minggu} - Guru Bertugas/Pemantau`)], x => `<li class="p-1.5 bg-rose-50/50 rounded text-xs">${x}</li>`);
+
+  document.getElementById('tmBody').innerHTML = html || '<p class="text-slate-500 text-sm">Tiada rekod tugas ditemui.</p>';
+  document.getElementById('teacherModal').classList.replace('hidden', 'flex');
+}
+
+// =========================================================================
+// CRUD GENERIK (MOD ADMIN)
+// =========================================================================
+const SCHEMAS = {
+  Staf: ['nama', 'gred', 'fail', 'jawatan', 'lantikan'],
+  Jawatankuasa: ['bidang', 'kod', 'nama', 'pengerusi', 'setiausaha', 'ajk', 'kpi'],
+  BilikKhas: ['bilik', 'penjaga'],
+  AgihanAKP: ['tugas', 'penyelaras'],
+  Panitia: ['bidang', 'subjek', 'ketua'],
+  GuruTingkatan: ['kelas', 'guru', 'pembantu'],
+  JadualPentadbir: ['minggu', 'tarikh', 'pentadbir'],
+  JadualBertugas: ['minggu', 'guru', 'pemantau'],
+  Kokurikulum: ['kategori', 'unit', 'guru', 'kpi'],
+  Takwim: ['bulan', 'tarikh', 'bidang', 'aktiviti'],
+  TelefonPenting: ['perkara', 'tel', 'catatan'],
+  Umum_Profil: ['kunci', 'nilai']
+};
+
+let currentCrud = { col: '', id: null };
+
+function openCrudModal(col, id = null) {
+  currentCrud = { col, id };
+  const item = id ? DB[col].find(x => x.id === id) : {};
+  document.getElementById('crudTitle').textContent = (id ? 'Sunting ' : 'Tambah ') + col;
+  const fields = SCHEMAS[col] || [];
+  document.getElementById('crudForm').innerHTML = fields.map(f => `
+    <div>
+      <label class="text-xs font-semibold uppercase text-slate-500">${f}</label>
+      <input name="${f}" value="${escapeHtml(item[f] || '')}" required class="w-full mt-1 px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-blue-900 outline-none" />
+    </div>
+  `).join('') + `<div class="flex justify-end gap-2 pt-3">
+    <button type="button" onclick="closeModal('crudModal')" class="px-4 py-2 text-sm rounded-lg border">Batal</button>
+    <button type="submit" class="px-4 py-2 text-sm rounded-lg bg-blue-950 text-white font-semibold">Simpan</button>
+  </div>`;
+  document.getElementById('crudModal').classList.replace('hidden', 'flex');
+}
+
+async function saveCrudItem(e) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const obj = { id: currentCrud.id || (currentCrud.col + '_' + Date.now()) };
+  SCHEMAS[currentCrud.col].forEach(f => obj[f] = fd.get(f));
+  if (currentCrud.id) {
+    const idx = DB[currentCrud.col].findIndex(x => x.id === currentCrud.id);
+    if (idx > -1) DB[currentCrud.col][idx] = obj;
+  } else {
+    DB[currentCrud.col].push(obj);
+  }
+  closeModal('crudModal');
+  render();
+  await pushCollectionToSheets(currentCrud.col);
+}
+
+async function deleteCrudItem(col, id) {
+  if (!confirm('Padam rekod ini?')) return;
+  DB[col] = DB[col].filter(x => x.id !== id);
+  render();
+  await pushCollectionToSheets(col);
+}
+
+// =========================================================================
+// RENDER HALAMAN
+// =========================================================================
+function switchTab(tab) {
+  activeTab = tab;
+  if (window.innerWidth < 1024) toggleSidebar(false);
+  render();
+}
+
+function render() {
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    b.classList.toggle('nav-active', b.dataset.tab === activeTab);
+  });
+  const el = document.getElementById('mainContent');
+  if (activeTab === 'utama') el.innerHTML = renderUtama();
+  else if (activeTab === 'umum') el.innerHTML = renderUmum();
+  else if (activeTab === 'staf') el.innerHTML = renderTableSection('Staf', 'Senarai Guru & AKP (2027)', ['Nama', 'Gred', 'No. Fail', 'Jawatan', 'Lantikan'], ['nama','gred','fail','jawatan','lantikan'], true);
+  else if (activeTab === 'pentadbiran') el.innerHTML = renderPentadbiran();
+  else if (activeTab === 'kurikulum') el.innerHTML = renderKurikulum();
+  else if (activeTab === 'hem') el.innerHTML = renderHEM();
+  else if (activeTab === 'kokurikulum') el.innerHTML = renderKokurikulum();
+  else if (activeTab === 'takwim') el.innerHTML = renderTakwim();
+  else if (activeTab === 'admin') el.innerHTML = renderAdminPanel();
+}
+
+function renderUtama() {
+  return `
+    <div class="bg-gradient-to-r from-blue-950 to-blue-800 rounded-2xl p-6 text-white shadow-md mb-6">
+      <h2 class="text-xl sm:text-2xl font-bold">Selamat Datang ke Manual Pengurusan SEMEKAR 2027</h2>
+      <p class="text-blue-200 text-sm mt-1">Portal rasmi rujukan pengurusan, jawatankuasa, jadual bertugas dan takwim SMK Kamarul Ariffin, Labis.</p>
+      <div class="mt-4 max-w-xl relative">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400"></i>
+        <input id="globalSearch" oninput="runGlobalSearch(this.value)" type="text" placeholder="Taip nama guru/AKP untuk semak semua tugas (cth: Syadza, Lavanya, Rohana)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl text-slate-800 text-sm shadow focus:ring-2 focus:ring-amber-400 outline-none" />
+      </div>
+      <div id="globalSearchResults" class="mt-3"></div>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      ${statCard('Guru & AKP', DB.Staf.length, 'fa-users', 'bg-blue-50 text-blue-800')}
+      ${statCard('Jawatankuasa', DB.Jawatankuasa.length, 'fa-sitemap', 'bg-amber-50 text-amber-800')}
+      ${statCard('Kelas / Tingkatan', DB.GuruTingkatan.length, 'fa-chalkboard', 'bg-emerald-50 text-emerald-800')}
+      ${statCard('Unit Kokurikulum', DB.Kokurikulum.length, 'fa-trophy', 'bg-purple-50 text-purple-800')}
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-4">
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+        <h3 class="font-bold text-blue-950 mb-3"><i class="fa-solid fa-star text-amber-500 mr-2"></i>8 Prinsip Kerja Pengetua</h3>
+        <ol class="grid grid-cols-2 gap-2 text-xs sm:text-sm text-slate-700">
+          <li class="p-2 bg-slate-50 rounded"><b>1. Kepimpinan</b> (SKPM & Bitara)</li>
+          <li class="p-2 bg-slate-50 rounded"><b>2. Kurikulum</b> (GPS &lt; 4.30, LMS 100%)</li>
+          <li class="p-2 bg-slate-50 rounded"><b>3. Keperibadian</b> (Hadir &gt; 95%)</li>
+          <li class="p-2 bg-slate-50 rounded"><b>4. Kokurikulum</b> (GPS 1.40, Kriket)</li>
+          <li class="p-2 bg-slate-50 rounded"><b>5. Kewangan</b> (Audit Baik)</li>
+          <li class="p-2 bg-slate-50 rounded"><b>6. Komuniti</b> (PIBG &gt; 90%)</li>
+          <li class="p-2 bg-slate-50 rounded"><b>7. Kemudahan</b> (PAK21 & 3K)</li>
+          <li class="p-2 bg-slate-50 rounded"><b>8. Kelestarian</b> (Fertigasi/Hijau)</li>
+        </ol>
+      </div>
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+        <h3 class="font-bold text-blue-950 mb-3"><i class="fa-solid fa-shirt text-blue-600 mr-2"></i>Etika Pemakaian Mingguan JPN Johor</h3>
+        <div class="space-y-1.5 text-xs sm:text-sm">
+          <div class="flex justify-between p-2 bg-slate-50 rounded"><span class="font-semibold">Isnin</span><span>Baju Korporat Rasmi</span></div>
+          <div class="flex justify-between p-2 bg-slate-50 rounded"><span class="font-semibold">Selasa</span><span>T-Shirt KrMJ (Guru) / Formal (AKP)</span></div>
+          <div class="flex justify-between p-2 bg-slate-50 rounded"><span class="font-semibold">Rabu</span><span>Unit Beruniform (Guru) / Formal (AKP)</span></div>
+          <div class="flex justify-between p-2 bg-slate-50 rounded"><span class="font-semibold">Khamis</span><span>Batik Malaysia (Lengan Panjang / Kurung)</span></div>
+          <div class="flex justify-between p-2 bg-slate-50 rounded"><span class="font-semibold">Jumaat</span><span>Baju Melayu Teluk Belanga / Kurung Johor</span></div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function runGlobalSearch(val) {
+  const box = document.getElementById('globalSearchResults');
+  if (val.trim().length < 2) { box.innerHTML = ''; return; }
+  const matches = DB.Staf.filter(s => s.nama.toLowerCase().includes(val.toLowerCase()));
+  if (!matches.length) {
+    box.innerHTML = `<div class="bg-white/10 rounded-lg p-3 text-xs">Tiada nama staf ditemui untuk "${escapeHtml(val)}".</div>`;
+    return;
+  }
+  box.innerHTML = `<div class="bg-white text-slate-800 rounded-xl shadow-lg p-2 max-h-60 overflow-y-auto divide-y">
+    ${matches.map(m => `<button onclick="openTeacherModal('${escapeHtml(m.nama)}')" class="w-full text-left px-3 py-2 hover:bg-blue-50 flex justify-between items-center text-sm">
+      <span><b>${m.nama}</b> <span class="text-xs text-slate-500">(${m.jawatan})</span></span>
+      <span class="text-xs text-blue-700 font-semibold">Lihat Tugas &rarr;</span>
+    </button>`).join('')}
+  </div>`;
+}
+
+function renderUmum() {
+  return `
+    ${renderTableSection('Umum_Profil', 'Profil Am, Visi & Misi Sekolah', ['Perkara', 'Butiran'], ['kunci', 'nilai'])}
+    <div class="mt-6">${renderTableSection('TelefonPenting', 'Nombor-Nombor Telefon Penting', ['Agensi / Perkara', 'No. Telefon / Faks', 'Catatan'], ['perkara', 'tel', 'catatan'])}</div>
+  `;
+}
+
+function renderPentadbiran() {
+  const sub = activeSubTab.pentadbiran || 'jk';
+  return `
+    <div class="flex flex-wrap gap-2 mb-4">
+      ${subBtn('pentadbiran','jk','Jawatankuasa (2.0-2.9)', sub)}
+      ${subBtn('pentadbiran','bilik','28 Bilik Khas', sub)}
+      ${subBtn('pentadbiran','akp','Agihan Tugas AKP', sub)}
+      ${subBtn('pentadbiran','jp','Jadual Pentadbir Bertugas (M1-M44)', sub)}
+    </div>
+    ${sub === 'jk' ? renderJKList('Pentadbiran') : ''}
+    ${sub === 'bilik' ? renderTableSection('BilikKhas', 'Penjaga Bilik Khas & Bilik Sumber', ['Nama Bilik', 'Guru / Staf Bertanggungjawab'], ['bilik', 'penjaga']) : ''}
+    ${sub === 'akp' ? renderTableSection('AgihanAKP', 'Agihan Tugas Staf Sokongan & Pekerja Swasta', ['Unit / Tugas', 'Penyelaras / Pembantu'], ['tugas', 'penyelaras']) : ''}
+    ${sub === 'jp' ? renderTableSection('JadualPentadbir', 'Jadual Pentadbir Bertugas Tahun 2027', ['Minggu', 'Tarikh', 'Pentadbir Bertugas'], ['minggu', 'tarikh', 'pentadbir']) : ''}
+  `;
+}
+
+function renderKurikulum() {
+  const sub = activeSubTab.kurikulum || 'jk';
+  return `
+    <div class="flex flex-wrap gap-2 mb-4">
+      ${subBtn('kurikulum','jk','Jawatankuasa Kurikulum', sub)}
+      ${subBtn('kurikulum','panitia','20 Ketua Panitia (4 Bidang)', sub)}
+    </div>
+    ${sub === 'jk' ? renderJKList('Kurikulum') : renderTableSection('Panitia', 'Senarai Ketua Panitia Mengikut Bidang', ['Bidang / GKMP', 'Mata Pelajaran', 'Ketua Panitia'], ['bidang', 'subjek', 'ketua'])}
+  `;
+}
+
+function renderHEM() {
+  const sub = activeSubTab.hem || 'jk';
+  return `
+    <div class="flex flex-wrap gap-2 mb-4">
+      ${subBtn('hem','jk','Jawatankuasa HEM', sub)}
+      ${subBtn('hem','kelas','12 Guru Tingkatan', sub)}
+      ${subBtn('hem','bertugas','Jadual Guru Bertugas (M1-M44)', sub)}
+    </div>
+    ${sub === 'jk' ? renderJKList('HEM') : ''}
+    ${sub === 'kelas' ? renderTableSection('GuruTingkatan', 'Senarai Guru Tingkatan 2027', ['Tingkatan', 'Guru Tingkatan', 'Guru Pembantu'], ['kelas', 'guru', 'pembantu']) : ''}
+    ${sub === 'bertugas' ? renderTableSection('JadualBertugas', 'Jadual Guru Bertugas Mingguan 2027', ['Minggu & Tarikh', 'Guru Bertugas', 'Pemantau GKMP'], ['minggu', 'guru', 'pemantau']) : ''}
+  `;
+}
+
+function renderKokurikulum() {
+  const sub = activeSubTab.kokurikulum || 'unit';
+  return `
+    <div class="flex flex-wrap gap-2 mb-4">
+      ${subBtn('kokurikulum','unit','Kelab, UB, 1M1S, Elit & Rumah Sukan', sub)}
+      ${subBtn('kokurikulum','jk','Jawatankuasa Induk Koku', sub)}
+    </div>
+    ${sub === 'jk' ? renderJKList('Kokurikulum') : renderTableSection('Kokurikulum', 'Unit Kokurikulum, Pasukan Elit & Rumah Sukan', ['Kategori', 'Unit', 'Guru Penasihat / Jurulatih', 'KPI / Sasaran'], ['kategori', 'unit', 'guru', 'kpi'])}
+  `;
+}
+
+function renderTakwim() {
+  return renderTableSection('Takwim', 'Takwim Induk Persekolahan 2027', ['Bulan', 'Tarikh', 'Bidang', 'Aktiviti / Program'], ['bulan', 'tarikh', 'bidang', 'aktiviti']);
+}
+
+function renderJKList(bidang) {
+  const items = DB.Jawatankuasa.filter(x => x.bidang === bidang);
+  return `
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="text-lg font-bold text-blue-950">Jawatankuasa ${bidang} (${items.length})</h2>
+      ${isAdmin ? `<button onclick="openCrudModal('Jawatankuasa')" class="bg-blue-950 text-white text-xs px-3 py-2 rounded-lg font-semibold"><i class="fa-solid fa-plus mr-1"></i>Tambah JK</button>` : ''}
+    </div>
+    <div class="grid md:grid-cols-2 gap-4">
+      ${items.map(x => `
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-start gap-2">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-900">${x.kod}</span>
+              ${isAdmin ? `<div class="flex gap-1.5 text-xs">
+                <button onclick="openCrudModal('Jawatankuasa','${x.id}')" class="text-blue-600 hover:underline">Edit</button>
+                <button onclick="deleteCrudItem('Jawatankuasa','${x.id}')" class="text-red-600 hover:underline">Padam</button>
+              </div>` : ''}
+            </div>
+            <h3 class="font-bold text-slate-900 mt-1.5">${x.nama}</h3>
+            <div class="mt-2 space-y-1 text-xs text-slate-600">
+              <p><b>Pengerusi:</b> ${x.pengerusi}</p>
+              <p><b>Setiausaha:</b> ${x.setiausaha}</p>
+              <p><b>AJK:</b> ${x.ajk}</p>
+            </div>
+          </div>
+          ${x.kpi ? `<div class="mt-3 pt-2 border-t text-[11px] text-emerald-800 bg-emerald-50/70 p-2 rounded"><b>KPI:</b> ${x.kpi}</div>` : ''}
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderTableSection(col, title, headers, keys, clickableTeacher = false) {
+  const rows = DB[col] || [];
+  return `
+    <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="p-4 border-b flex flex-wrap justify-between items-center gap-3">
+        <h2 class="font-bold text-blue-950">${title} <span class="text-xs font-normal text-slate-500">(${rows.length} rekod)</span></h2>
+        <div class="flex items-center gap-2">
+          <input oninput="filterTable(this, 'tbl_${col}')" type="text" placeholder="Tapis carian..." class="px-3 py-1.5 border rounded-lg text-xs outline-none focus:ring-2 focus:ring-blue-900" />
+          ${isAdmin ? `<button onclick="openCrudModal('${col}')" class="bg-blue-950 text-white text-xs px-3 py-1.5 rounded-lg font-semibold"><i class="fa-solid fa-plus mr-1"></i>Tambah</button>` : ''}
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table id="tbl_${col}" class="w-full text-left text-xs sm:text-sm">
+          <thead class="bg-slate-50 text-slate-600 uppercase text-[11px] border-b">
+            <tr>
+              ${headers.map(h => `<th class="px-4 py-3">${h}</th>`).join('')}
+              ${isAdmin ? '<th class="px-4 py-3 text-right">Tindakan</th>' : ''}
+            </tr>
+          </thead>
+          <tbody class="divide-y">
+            ${rows.map(r => `<tr class="hover:bg-slate-50">
+              ${keys.map((k, i) => `<td class="px-4 py-2.5 ${i===0?'font-semibold text-slate-900':''}">
+                ${clickableTeacher && i===0 ? `<button onclick="openTeacherModal('${escapeHtml(r[k])}')" class="text-blue-800 hover:underline text-left">${r[k]}</button>` : escapeHtml(r[k] || '-')}
+              </td>`).join('')}
+              ${isAdmin ? `<td class="px-4 py-2.5 text-right whitespace-nowrap">
+                <button onclick="openCrudModal('${col}','${r.id}')" class="text-blue-600 hover:underline mr-2 text-xs">Sunting</button>
+                <button onclick="deleteCrudItem('${col}','${r.id}')" class="text-red-600 hover:underline text-xs">Padam</button>
+              </td>` : ''}
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderAdminPanel() {
+  return `
+    <div class="space-y-6 max-w-2xl">
+      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+        <h2 class="font-bold text-lg text-blue-950 mb-1"><i class="fa-solid fa-table text-emerald-600 mr-2"></i>Sambungan Google Sheets (Apps Script)</h2>
+        <p class="text-xs text-slate-500 mb-4">Tampal URL Web App Google Apps Script anda di bawah supaya semua perubahan disimpan ke Google Sheets secara langsung.</p>
+        <input id="gasUrlInput" type="url" value="${escapeHtml(GAS_URL)}" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 border rounded-lg text-sm mb-3" />
+        <div class="flex flex-wrap gap-2">
+          <button onclick="saveGasUrl()" class="bg-blue-950 text-white px-4 py-2 rounded-lg text-xs font-semibold">Simpan URL & Muat Data</button>
+          <button onclick="syncAllToSheets()" class="bg-emerald-600 text-white px-4 py-2 rounded-lg text-xs font-semibold"><i class="fa-solid fa-cloud-arrow-up mr-1"></i>Muat Naik Semua Data Lalai ke Sheets</button>
+          <button onclick="resetDefaultData()" class="bg-slate-200 text-slate-700 px-4 py-2 rounded-lg text-xs font-semibold">Set Semula Data Lalai</button>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+        <h2 class="font-bold text-lg text-blue-950 mb-1"><i class="fa-solid fa-key text-amber-500 mr-2"></i>Tukar Kata Laluan Admin (Dalam Google Sheets)</h2>
+        <p class="text-xs text-slate-500 mb-4">Kata laluan akan dikemaskini secara terus di dalam tab <code>Admin_Config</code>.</p>
+        <div class="flex gap-2">
+          <input id="newPassInput" type="password" placeholder="Kata laluan baharu (min 6 aksara)" class="flex-1 px-3 py-2 border rounded-lg text-sm" />
+          <button onclick="changeAdminPassword()" class="bg-amber-500 text-blue-950 px-4 py-2 rounded-lg text-xs font-bold">Kemaskini</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function saveGasUrl() {
+  GAS_URL = document.getElementById('gasUrlInput').value.trim();
+  localStorage.setItem('semekar_gas_url', GAS_URL);
+  alert('URL Google Apps Script disimpan.');
+  loadFromSheets();
+}
+
+async function changeAdminPassword() {
+  const np = document.getElementById('newPassInput').value.trim();
+  if (np.length < 6) return alert('Minimum 6 aksara.');
+  if (!GAS_URL) return alert('Sila sambungkan URL Google Sheets dahulu untuk tukar kata laluan di dalam Sheet.');
+  const res = await fetch(GAS_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ action: 'changePassword', username: adminCreds.username, password: adminCreds.password, newPassword: np })
+  });
+  const json = await res.json();
+  if (json.ok) {
+    adminCreds.password = np;
+    document.getElementById('newPassInput').value = '';
+  }
+  alert(json.ok ? json.message : json.error);
+}
+
+function resetDefaultData() {
+  if (!confirm('Kembalikan semua data kepada data asal DRAF4.pdf?')) return;
+  DB = structuredClone(DEFAULT_DATA);
+  saveLocal();
+  render();
+}
+
+// =========================================================================
+// HELPER UI
+// =========================================================================
+function statCard(label, val, icon, cls) {
+  return `<div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center gap-3">
+    <div class="w-11 h-11 rounded-xl ${cls} flex items-center justify-center text-lg"><i class="fa-solid ${icon}"></i></div>
+    <div><p class="text-xs text-slate-500">${label}</p><p class="text-xl font-black text-slate-900">${val}</p></div>
+  </div>`;
+}
+function subBtn(parent, key, label, active) {
+  return `<button onclick="activeSubTab['${parent}']='${key}';render()" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${active===key?'bg-blue-950 text-white':'bg-white border text-slate-600 hover:bg-slate-100'}">${label}</button>`;
+}
+function filterTable(input, tableId) {
+  const q = input.value.toLowerCase();
+  document.querySelectorAll(`#${tableId} tbody tr`).forEach(tr => {
+    tr.style.display = tr.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+function toggleSidebar(force) {
+  const sb = document.getElementById('sidebar');
+  const ov = document.getElementById('sidebarOverlay');
+  const show = force !== undefined ? force : sb.classList.contains('-translate-x-full');
+  sb.classList.toggle('-translate-x-full', !show);
+  ov.classList.toggle('hidden', !show);
+}
+function closeModal(id) { document.getElementById(id).classList.replace('flex', 'hidden'); }
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+// MULA APLIKASI
+render();
+loadFromSheets();
+</script>
+</body>
+</html>
